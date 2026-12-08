@@ -1,0 +1,129 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © abdulahsager2
+
+//@version=6
+// Position Size & Liquidation Guard
+// Sizes a futures position from the amount you are willing to lose, then checks
+// whether the estimated liquidation price sits beyond your stop-loss.
+// Fee-aware. Labels and table in English or Arabic.
+indicator("Position Size & Liquidation Guard", shorttitle = "PS Guard", overlay = true, max_lines_count = 40, max_labels_count = 40)
+
+// ───────── Inputs ─────────
+GA = "Account"
+balance = input.float(1000.0, "Account balance (quote currency)", minval = 0.0, group = GA)
+riskPct = input.float(1.0, "Risk per trade (%)", minval = 0.01, maxval = 100.0, step = 0.25, group = GA)
+lev     = input.float(10.0, "Leverage (x)", minval = 1.0, maxval = 200.0, step = 1.0, group = GA)
+
+GT = "Trade levels (click them on the chart)"
+entryIn = input.price(0.0, "Entry", confirm = true, group = GT)
+stopIn  = input.price(0.0, "Stop-loss", confirm = true, group = GT)
+tpIn    = input.price(0.0, "Take-profit", confirm = true, group = GT)
+useLast = input.bool(false, "Use the live price as entry", group = GT)
+
+GF = "Fees & liquidation"
+feePct = input.float(0.05, "Fee per side (%)", minval = 0.0, step = 0.01, group = GF)
+mmrPct = input.float(0.5, "Maintenance margin (%)", minval = 0.0, step = 0.05, group = GF, tooltip = "Used for the liquidation estimate (isolated margin, linear USDT-margined contract). Check your exchange's maintenance-margin tier for this pair.")
+
+GD = "Display"
+lang    = input.string("English", "Language", options = ["English", "العربية"], group = GD)
+posIn   = input.string("Top right", "Table position", options = ["Top right", "Middle right", "Bottom right", "Top left", "Bottom left"], group = GD)
+showR   = input.bool(true, "Show 1R / 2R / 3R levels", group = GD)
+lenBars = input.int(30, "Lines start (bars back)", minval = 5, maxval = 400, group = GD)
+cLong   = input.color(#5BD6A0, "Target / safe", group = GD)
+cShort  = input.color(#F07A6A, "Stop / danger", group = GD)
+cAcc    = input.color(#E6B450, "Entry", group = GD)
+cText   = input.color(#EDEFF2, "Table text", group = GD)
+cBg     = input.color(#111418, "Table background", group = GD)
+
+// ───────── Helpers ─────────
+isAr = lang != "English"
+t(string en, string ar) => isAr ? ar : en
+fmtP(float p) => str.tostring(p, format.mintick)
+fmtM(float x) => str.tostring(x, "#,##0.00")
+fmtQ(float q) => str.tostring(q, q >= 100 ? "#,##0.00" : q >= 1 ? "#,##0.0000" : "0.000000")
+pct(float x) => str.tostring(x * 100.0, "0.00") + "%"
+
+drawH(array<line> ls, array<label> lbs, float y, int x1, int x2, color c, string st, int w, string txt, string sz) =>
+    array.push(ls, line.new(x1, y, x2, y, xloc.bar_index, extend.none, c, st, w))
+    array.push(lbs, label.new(x1, y, txt, xloc.bar_index, yloc.price, color(na), label.style_label_lower_left, c, sz))
+
+row(table tbl, int r, string k, string v, color vc) =>
+    kc = isAr ? 1 : 0
+    vci = isAr ? 0 : 1
+    table.cell(tbl, kc, r, k, text_color = color.new(cText, 35), text_halign = isAr ? text.align_right : text.align_left, text_size = size.small)
+    table.cell(tbl, vci, r, v, text_color = vc, text_halign = isAr ? text.align_left : text.align_right, text_size = size.small)
+
+// ───────── Math ─────────
+fee       = feePct / 100.0
+mmr       = mmrPct / 100.0
+entry     = useLast ? close : entryIn
+stop      = stopIn
+tp        = tpIn
+valid     = entry > 0 and stop > 0 and entry != stop and balance > 0
+isLong    = stop < entry
+dist      = math.abs(entry - stop)
+riskAmt   = balance * riskPct / 100.0
+qty       = valid ? riskAmt / (dist + fee * (entry + stop)) : na
+notional  = qty * entry
+margin    = notional / lev
+d         = valid ? dist / entry : na
+liq       = isLong ? entry * (1.0 - 1.0 / lev + mmr) : entry * (1.0 + 1.0 / lev - mmr)
+maxLev    = valid ? 1.0 / (d + mmr) : na
+safeLev   = math.floor(nz(maxLev) * 10) / 10.0
+liqBad    = valid and (isLong ? liq >= stop : liq <= stop)
+marginBad = valid and margin > balance
+be        = isLong ? entry * (1.0 + fee) / (1.0 - fee) : entry * (1.0 - fee) / (1.0 + fee)
+hasTp     = valid and tp > 0 and (isLong ? tp > entry : tp < entry)
+pnlTp     = hasTp ? qty * math.abs(tp - entry) - qty * fee * (entry + tp) : na
+rr        = hasTp ? pnlTp / riskAmt : na
+
+// ───────── Drawing ─────────
+tPos = switch posIn
+    "Top right"    => position.top_right
+    "Middle right" => position.middle_right
+    "Bottom right" => position.bottom_right
+    "Top left"     => position.top_left
+    => position.bottom_left
+
+var table tb = table.new(tPos, 2, 11, bgcolor = cBg, border_color = color.new(cText, 88), border_width = 1, frame_color = color.new(cText, 80), frame_width = 1)
+var array<line>  ls  = array.new<line>()
+var array<label> lbs = array.new<label>()
+
+if barstate.islast
+    while array.size(ls) > 0
+        line.delete(array.pop(ls))
+    while array.size(lbs) > 0
+        label.delete(array.pop(lbs))
+    table.clear(tb, 0, 0, 1, 10)
+    x1 = bar_index - lenBars
+    x2 = bar_index + 5
+    if not valid
+        table.cell(tb, 0, 0, t("Set Entry and Stop-loss in the settings, or drag the levels on the chart.", "حدّد الدخول ووقف الخسارة من الإعدادات، أو اسحب المستويات على الشارت."), text_color = cText, text_size = size.small)
+        table.merge_cells(tb, 0, 0, 1, 0)
+    else
+        faint = color.new(chart.fg_color, 45)
+        if showR
+            drawH(ls, lbs, isLong ? entry + dist : entry - dist, x1, x2, faint, line.style_dotted, 1, "1R", size.tiny)
+            drawH(ls, lbs, isLong ? entry + 2 * dist : entry - 2 * dist, x1, x2, faint, line.style_dotted, 1, "2R", size.tiny)
+            drawH(ls, lbs, isLong ? entry + 3 * dist : entry - 3 * dist, x1, x2, faint, line.style_dotted, 1, "3R", size.tiny)
+        if liq > 0
+            drawH(ls, lbs, liq, x1, x2, liqBad ? cShort : faint, line.style_dashed, 1, t("Liquidation ≈ ", "التصفية ≈ ") + fmtP(liq), size.small)
+        if hasTp
+            drawH(ls, lbs, tp, x1, x2, cLong, line.style_solid, 2, t("Target ", "الهدف ") + fmtP(tp) + "  (" + str.tostring(rr, "0.00") + "R)", size.small)
+        drawH(ls, lbs, stop, x1, x2, cShort, line.style_solid, 2, t("Stop ", "الوقف ") + fmtP(stop) + "  (" + (isLong ? "-" : "+") + pct(d) + ")", size.small)
+        drawH(ls, lbs, entry, x1, x2, cAcc, line.style_solid, 2, t("Entry ", "الدخول ") + fmtP(entry), size.small)
+
+        dirTxt = isLong ? t("LONG", "شراء") : t("SHORT", "بيع")
+        row(tb, 0, dirTxt + "  " + syminfo.ticker, str.tostring(lev, "0.#") + "x", isLong ? cLong : cShort)
+        row(tb, 1, t("Position size", "حجم الصفقة"), fmtQ(qty) + " " + syminfo.basecurrency, cAcc)
+        row(tb, 2, t("Notional", "القيمة الاسمية"), fmtM(notional) + " " + syminfo.currency, cText)
+        row(tb, 3, t("Risk", "المخاطرة"), fmtM(riskAmt) + " (" + str.tostring(riskPct, "0.##") + "%)", cText)
+        row(tb, 4, t("Margin", "الهامش"), fmtM(margin), marginBad ? cShort : cText)
+        row(tb, 5, t("Est. liquidation", "التصفية التقديرية"), fmtP(liq), liqBad ? cShort : cLong)
+        row(tb, 6, t("Max safe leverage", "أقصى رافعة آمنة"), str.tostring(safeLev, "0.0") + "x", lev > maxLev ? cShort : cText)
+        row(tb, 7, t("Breakeven after fees", "التعادل بعد الرسوم"), fmtP(be), cText)
+        row(tb, 8, t("Reward : risk", "العائد : المخاطرة"), hasTp ? str.tostring(rr, "0.00") + " : 1" : "-", hasTp ? (rr >= 1 ? cLong : cShort) : cText)
+        warn = liqBad ? t("Liquidation comes before your stop. Use ", "التصفية تسبق الوقف. استخدم ") + str.tostring(safeLev, "0.0") + t("x or less.", "x أو أقل.") : marginBad ? t("Margin is larger than your balance.", "الهامش أكبر من رصيدك.") : ""
+        if warn != ""
+            table.cell(tb, 0, 9, warn, text_color = cShort, text_size = size.small)
+            table.merge_cells(tb, 0, 9, 1, 9)

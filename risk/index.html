@@ -133,6 +133,11 @@
   [dir="rtl"] .notes h3{font-family:var(--arabic)}
   .notes ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:6px}
   .notes p{color:var(--muted);font-size:14px}
+  .tv{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;background:var(--ink-2)}
+  .tv h3{font:500 17px/1.3 var(--body);margin-bottom:8px}
+  .tv p{color:var(--muted);font-size:14px;max-width:62ch}
+  [dir="rtl"] .tv h3{font-family:var(--arabic)}
+  .tv .links{display:flex;gap:10px;flex-wrap:wrap}
   .cta{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:40px;background:linear-gradient(180deg,var(--ink-2),var(--ink))}
   .cta p{font:500 17px/1.4 var(--body);max-width:52ch}
   [dir="rtl"] .cta p{font-family:var(--arabic)}
@@ -270,6 +275,17 @@
     <div>
       <h3 class="i18n" data-en="Before you trade" data-ar="قبل أن تتداول">Before you trade</h3>
       <p class="i18n" data-en="Educational tool, not financial advice. Liquidation here is an estimate: exchanges use tiered maintenance margin, funding and their own fee rates — always confirm the numbers on your exchange before you enter." data-ar="أداة تعليمية وليست نصيحة مالية. سعر التصفية هنا تقديري: المنصات تستخدم هامش صيانة متدرّجاً ورسوم تمويل ونسب رسوم خاصة بها — تأكد دائماً من الأرقام في منصتك قبل الدخول.">Educational tool, not financial advice. Liquidation here is an estimate: exchanges use tiered maintenance margin, funding and their own fee rates — always confirm the numbers on your exchange before you enter.</p>
+    </div>
+  </section>
+
+  <section class="tv" id="tradingview">
+    <div>
+      <h3 class="i18n" data-en="Also as a TradingView indicator — free" data-ar="متوفرة أيضاً كمؤشر TradingView — مجاناً">Also as a TradingView indicator — free</h3>
+      <p class="i18n" data-en="The same math on your chart: click entry, stop and target, and it draws the levels, the liquidation line and a size table. Works on a free TradingView account: copy the code, open Pine Editor, paste it and press Add to chart." data-ar="نفس الحسابات على الشارت: تنقر الدخول والوقف والهدف، فيرسم المستويات وخط التصفية وجدول الحجم. يعمل على حساب TradingView المجاني: انسخ الكود، افتح Pine Editor، الصقه واضغط Add to chart.">The same math on your chart: click entry, stop and target, and it draws the levels, the liquidation line and a size table. Works on a free TradingView account: copy the code, open Pine Editor, paste it and press Add to chart.</p>
+    </div>
+    <div class="links">
+      <button type="button" class="btn" id="copyPine"><span class="i18n" data-en="Copy indicator code" data-ar="انسخ كود المؤشر">Copy indicator code</span></button>
+      <a class="ghost i18n" href="https://github.com/AbdulahSager2002/abdulahsager2002.github.io/blob/main/risk/ps-guard.pine" target="_blank" rel="noopener" data-en="View code" data-ar="اعرض الكود">View code</a>
     </div>
   </section>
 
@@ -499,6 +515,15 @@
       hint.textContent = T[lang].from + ' ' + r.src + ' · ' + pair;
       touched = true; save(); calc();
     }, function(){ hint.textContent = T[lang].noPrice; }).then(function(){ btn.disabled = false; });
+  });
+
+  $('copyPine').addEventListener('click', function(){
+    var btn = $('copyPine'), span = btn.querySelector('span');
+    var done = function(msg){ span.textContent = msg; setTimeout(function(){ span.innerHTML = span.getAttribute('data-'+lang); }, 1800); };
+    fetch('ps-guard.pine', {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(code){
+      if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(code);
+      var ta=document.createElement('textarea'); ta.value=code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    }).then(function(){ done(T[lang].copied); }, function(){ done(T[lang].copyFail); });
   });
 
   var firstVisit = load();
