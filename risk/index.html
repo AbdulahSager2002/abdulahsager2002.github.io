@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Position Size &amp; Risk Calculator — free, no sign-up</title>
-<meta name="description" content="Free position size and risk calculator for crypto futures traders: size from your risk %, margin, estimated liquidation vs. your stop, max safe leverage, fees, breakeven and R:R. English and Arabic. Nothing leaves your browser.">
+<meta name="description" content="Free position size and risk calculator for crypto futures traders: size from your risk %, margin, estimated liquidation vs. your stop, max safe leverage, fees, breakeven and R:R. English and Arabic. Your numbers never leave your browser.">
 <meta property="og:title" content="Position Size &amp; Risk Calculator">
 <meta property="og:description" content="Size every trade from your risk, not your gut. Free, no sign-up, English and Arabic.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abdulahsager2002.github.io/risk/">
+<meta property="og:image" content="https://abdulahsager2002.github.io/risk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Position Size &amp; Risk Calculator">
+<meta name="twitter:description" content="Size every trade from your risk, not your gut. Free, no sign-up, English and Arabic.">
+<meta name="twitter:image" content="https://abdulahsager2002.github.io/risk/og.png">
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Cpath d='M14 44 L26 32 L34 38 L50 20' fill='none' stroke='%23E6B450' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +79,11 @@
   .field input:hover{border-color:#3a414c}
   .field input:focus{outline:none;border-color:var(--accent)}
   .field .hint{font-size:12px;color:var(--faint)}
+  .lab-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .mini{appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--accent);font:500 11px/1 var(--mono);padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  [dir="rtl"] .mini{font-family:var(--arabic);font-size:12px}
+  .mini:hover{border-color:var(--accent)}
+  .mini[disabled]{opacity:.5;cursor:wait}
   details.adv{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
   details.adv summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none;display:flex;align-items:center;gap:8px}
   details.adv summary::-webkit-details-marker{display:none}
@@ -156,7 +168,7 @@
 <main class="wrap">
   <section class="intro">
     <h1 class="i18n" data-en="Size every trade from your risk — not your gut." data-ar="حدّد حجم كل صفقة من نسبة مخاطرتك — لا من إحساسك.">Size every trade from your risk — not your gut.</h1>
-    <p class="i18n" data-en="Enter your balance, risk and levels. You get the position size, margin, a liquidation check against your stop, and risk-to-reward — instantly. Free, no sign-up, and nothing leaves your browser." data-ar="أدخل رصيدك ونسبة المخاطرة ومستوياتك، فتحصل فوراً على حجم الصفقة والهامش وفحص التصفية مقابل وقف الخسارة ونسبة العائد إلى المخاطرة. مجانية، بلا تسجيل، ولا يخرج شيء من متصفحك.">Enter your balance, risk and levels. You get the position size, margin, a liquidation check against your stop, and risk-to-reward — instantly. Free, no sign-up, and nothing leaves your browser.</p>
+    <p class="i18n" data-en="Enter your balance, risk and levels. You get the position size, margin, a liquidation check against your stop, and risk-to-reward — instantly. Free, no sign-up, and your numbers never leave your browser." data-ar="أدخل رصيدك ونسبة المخاطرة ومستوياتك، فتحصل فوراً على حجم الصفقة والهامش وفحص التصفية مقابل وقف الخسارة ونسبة العائد إلى المخاطرة. مجانية، بلا تسجيل، وأرقامك لا تخرج من متصفحك.">Enter your balance, risk and levels. You get the position size, margin, a liquidation check against your stop, and risk-to-reward — instantly. Free, no sign-up, and your numbers never leave your browser.</p>
   </section>
 
   <div class="grid">
@@ -176,16 +188,17 @@
           <input id="risk" name="risk" type="text" inputmode="decimal" placeholder="1">
         </div>
         <div class="field">
-          <label for="entry" class="i18n" data-en="Entry price" data-ar="سعر الدخول">Entry price</label>
-          <input id="entry" name="entry" type="text" inputmode="decimal" placeholder="64000">
+          <div class="lab-row"><label for="entry" class="i18n" data-en="Entry price" data-ar="سعر الدخول">Entry price</label><button type="button" class="mini i18n" id="live" data-en="Live price" data-ar="السعر الآن">Live price</button></div>
+          <input id="entry" name="entry" type="text" inputmode="decimal" placeholder="47400">
+          <span class="hint" id="liveHint"></span>
         </div>
         <div class="field">
           <label for="stop" class="i18n" data-en="Stop-loss" data-ar="وقف الخسارة">Stop-loss</label>
-          <input id="stop" name="stop" type="text" inputmode="decimal" placeholder="62500">
+          <input id="stop" name="stop" type="text" inputmode="decimal" placeholder="46200">
         </div>
         <div class="field">
           <label for="tp" class="i18n" data-en="Take-profit (optional)" data-ar="جني الأرباح (اختياري)">Take-profit (optional)</label>
-          <input id="tp" name="tp" type="text" inputmode="decimal" placeholder="68000">
+          <input id="tp" name="tp" type="text" inputmode="decimal" placeholder="50200">
         </div>
         <div class="field">
           <label for="lev" class="i18n" data-en="Leverage (×)" data-ar="الرافعة (×)">Leverage (×)</label>
@@ -272,7 +285,7 @@
 <footer>
   <div class="wrap">
     <span class="i18n" data-en="Built by Abdulah Sager · Tripoli, Libya" data-ar="من بناء عبدالله صقر · طرابلس، ليبيا">Built by Abdulah Sager · Tripoli, Libya</span>
-    <span class="i18n" data-en="Runs in your browser. No data is sent anywhere." data-ar="تعمل داخل متصفحك. لا تُرسل أي بيانات.">Runs in your browser. No data is sent anywhere.</span>
+    <span class="i18n" data-en="Runs in your browser. Your numbers are never sent anywhere." data-ar="تعمل داخل متصفحك. أرقامك لا تُرسل إلى أي مكان.">Runs in your browser. Your numbers are never sent anywhere.</span>
   </div>
 </footer>
 
@@ -294,7 +307,7 @@
       wTpSide:'Take-profit is on the wrong side of your entry.',
       wRr:'Reward is smaller than risk at this take-profit.',
       wSame:'Entry and stop-loss can’t be the same price.',
-      copied:'Copied', copyFail:'Select and copy manually',
+      copied:'Copied', copyFail:'Select and copy manually', noPrice:'Couldn\u2019t fetch the price — type it in.', from:'from',
       plan:{entry:'Entry', sl:'SL', tp:'TP', size:'Size', margin:'Margin', risk:'Risk', rr:'R:R', liq:'Liq ≈'}
     },
     ar: {
@@ -306,7 +319,7 @@
       wTpSide:'هدف الربح في الجهة الخاطئة من سعر الدخول.',
       wRr:'العائد عند هذا الهدف أقل من المخاطرة.',
       wSame:'لا يمكن أن يتساوى سعر الدخول ووقف الخسارة.',
-      copied:'تم النسخ', copyFail:'انسخ النص يدوياً',
+      copied:'تم النسخ', copyFail:'انسخ النص يدوياً', noPrice:'تعذّر جلب السعر — أدخله يدوياً.', from:'من',
       plan:{entry:'Entry', sl:'SL', tp:'TP', size:'Size', margin:'Margin', risk:'Risk', rr:'R:R', liq:'Liq ≈'}
     }
   };
@@ -410,13 +423,46 @@
   }
 
   function save(){ try{ var o={}; KEYS.forEach(function(k){o[k]=$(k).value;}); localStorage.setItem('as-risk', JSON.stringify(o)); }catch(e){} }
-  var EXAMPLE = {sym:'BTCUSDT', bal:'1000', risk:'1', entry:'64000', stop:'62500', tp:'68000', lev:'10'};
+  var EXAMPLE = {sym:'BTCUSDT', bal:'1000', risk:'1', entry:'47400', stop:'46200', tp:'50200', lev:'10'};
+  var touched = false;
   function load(){
     var o=null;
     try{ o=JSON.parse(localStorage.getItem('as-risk')||'null'); }catch(e){}
     var src = o || EXAMPLE;
     KEYS.forEach(function(k){ if(src[k]!=null) $(k).value=src[k]; });
+    return !o;
   }
+  function pairOf(sym){
+    var s = (sym||'BTCUSDT').toUpperCase().replace(/\.P$/,'').replace(/[^A-Z0-9]/g,'');
+    if(!s) s = 'BTCUSDT';
+    if(!/(USDT|USDC)$/.test(s)) s = s.replace(/(USD|PERP)$/,'') + 'USDT';
+    return s;
+  }
+  function getPrice(pair){
+    var b = pair.replace(/(USDT|USDC)$/,'');
+    var sources = [
+      ['Binance Futures', 'https://fapi.binance.com/fapi/v1/ticker/price?symbol='+pair, function(j){ return j.price; }],
+      ['Bybit', 'https://api.bybit.com/v5/market/tickers?category=linear&symbol='+pair, function(j){ return j.result && j.result.list && j.result.list[0] && j.result.list[0].lastPrice; }],
+      ['OKX', 'https://www.okx.com/api/v5/market/ticker?instId='+b+'-USDT-SWAP', function(j){ return j.data && j.data[0] && j.data[0].last; }],
+      ['Binance', 'https://api.binance.com/api/v3/ticker/price?symbol='+pair, function(j){ return j.price; }]
+    ];
+    var i = 0;
+    return new Promise(function(resolve, reject){
+      (function next(){
+        if(i >= sources.length){ reject(new Error('no price')); return; }
+        var src = sources[i++];
+        var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 4000);
+        fetch(src[1], ctl ? {signal: ctl.signal} : {}).then(function(r){ return r.json(); }).then(function(j){
+          clearTimeout(timer);
+          var p = Number(src[2](j));
+          if(p > 0) resolve({price: p, src: src[0]}); else next();
+        }).catch(function(){ clearTimeout(timer); next(); });
+      })();
+    });
+  }
+  function plain(p){ return String(Number(p.toFixed(priceDigits(p)))); }
+  function nice(p){ return p >= 1000 ? String(Math.round(p)) : plain(p); }
 
   function applyLang(l){
     lang = l;
@@ -428,7 +474,7 @@
     calc();
   }
 
-  KEYS.forEach(function(k){ $(k).addEventListener('input', function(){ calc(); save(); }); });
+  KEYS.forEach(function(k){ $(k).addEventListener('input', function(){ touched = true; calc(); save(); }); });
   document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); }); });
   $('reset').addEventListener('click', function(){ KEYS.forEach(function(k){ $(k).value=''; }); save(); calc(); });
   $('copy').addEventListener('click', function(){
@@ -444,7 +490,26 @@
     }
   });
 
-  load();
+  $('live').addEventListener('click', function(){
+    var btn = $('live'), hint = $('liveHint'), pair = pairOf($('sym').value);
+    btn.disabled = true; hint.textContent = '…';
+    getPrice(pair).then(function(r){
+      $('entry').value = plain(r.price);
+      if(!$('sym').value.trim()) $('sym').value = pair;
+      hint.textContent = T[lang].from + ' ' + r.src + ' · ' + pair;
+      touched = true; save(); calc();
+    }, function(){ hint.textContent = T[lang].noPrice; }).then(function(){ btn.disabled = false; });
+  });
+
+  var firstVisit = load();
+  if(firstVisit){
+    getPrice('BTCUSDT').then(function(r){
+      if(touched) return;
+      var e = r.price;
+      $('entry').value = nice(e); $('stop').value = nice(e*0.975); $('tp').value = nice(e*1.06);
+      calc();
+    }, function(){});
+  }
   var saved=null; try{ saved=localStorage.getItem('as-risk-lang'); }catch(e){}
   var q = new URLSearchParams(location.search).get('lang');
   applyLang(q==='ar'||q==='en' ? q : (saved==='ar' ? 'ar' : 'en'));
