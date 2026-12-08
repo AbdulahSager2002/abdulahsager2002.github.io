@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position Size &amp; Risk Calculator — free, no sign-up</title>
+<meta name="description" content="Free position size and risk calculator for crypto futures traders: size from your risk %, margin, estimated liquidation vs. your stop, max safe leverage, fees, breakeven and R:R. English and Arabic. Nothing leaves your browser.">
+<meta property="og:title" content="Position Size &amp; Risk Calculator">
+<meta property="og:description" content="Size every trade from your risk, not your gut. Free, no sign-up, English and Arabic.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulahsager2002.github.io/risk/">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Cpath d='M14 44 L26 32 L34 38 L50 20' fill='none' stroke='%23E6B450' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#0B0D10; --ink-2:#111418; --ink-3:#171B21; --line:#21262E; --line-2:#2C323B;
+    --text:#EDEFF2; --muted:#8B929D; --faint:#5C636D;
+    --accent:#E6B450; --accent-ink:#1A1406;
+    --long:#5BD6A0; --short:#F07A6A;
+    --display:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --arabic:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+  [dir="rtl"] body{font-family:var(--arabic)}
+  a{color:inherit}
+  h1,h2,h3,p{margin:0}
+  .wrap{width:min(1080px,calc(100% - 32px));margin-inline:auto}
+  .label{font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  [dir="rtl"] .label{font-family:var(--arabic);letter-spacing:0;font-size:13px;text-transform:none}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  /* nav */
+  .nav{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ink) 88%,transparent);backdrop-filter:blur(8px)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px/1 var(--display);letter-spacing:-.01em}
+  .brand i{font-style:normal;color:var(--accent)}
+  .brand span{color:var(--muted);font:500 13px/1 var(--body)}
+  [dir="rtl"] .brand span{font-family:var(--arabic)}
+  .lang{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px;background:var(--ink-2)}
+  .lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:500 12px/1 var(--mono);padding:7px 11px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+  /* intro */
+  .intro{padding:44px 0 28px}
+  .intro h1{font:700 clamp(28px,4.4vw,46px)/1.08 var(--display);letter-spacing:-.02em;max-width:22ch}
+  [dir="rtl"] .intro h1{font-family:var(--arabic);font-weight:600;line-height:1.3;letter-spacing:0}
+  .intro p{margin-top:14px;color:var(--muted);max-width:62ch}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start;padding-bottom:28px}
+  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h2{font:500 15px/1.3 var(--body);color:var(--muted);margin-bottom:16px}
+  [dir="rtl"] .card h2{font-family:var(--arabic)}
+
+  /* inputs */
+  .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field label{font-size:13px;color:var(--muted)}
+  .field input{width:100%;min-width:0;height:46px;border-radius:9px;border:1px solid var(--line-2);background:var(--ink);color:var(--text);
+    font:500 16px/1 var(--mono);padding:0 12px;direction:ltr;text-align:left;transition:border-color .15s var(--ease)}
+  .field input::placeholder{color:var(--faint)}
+  .field input:hover{border-color:#3a414c}
+  .field input:focus{outline:none;border-color:var(--accent)}
+  .field .hint{font-size:12px;color:var(--faint)}
+  details.adv{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+  details.adv summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none;display:flex;align-items:center;gap:8px}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::before{content:"+";font:500 14px/1 var(--mono);color:var(--accent)}
+  details.adv[open] summary::before{content:"–"}
+  details.adv .fields{margin-top:12px}
+  .reset{margin-top:16px;appearance:none;background:transparent;border:1px solid var(--line-2);color:var(--muted);border-radius:8px;height:36px;padding:0 14px;font:500 13px/1 var(--body);cursor:pointer}
+  [dir="rtl"] .reset{font-family:var(--arabic)}
+  .reset:hover{color:var(--text);border-color:var(--muted)}
+
+  /* results */
+  .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .badge{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;font:600 12px/1 var(--mono);letter-spacing:.06em;border:1px solid var(--line-2);color:var(--muted)}
+  [dir="rtl"] .badge{font-family:var(--arabic);letter-spacing:0;font-size:13px}
+  .badge.long{color:var(--long);border-color:color-mix(in srgb,var(--long) 45%,transparent);background:color-mix(in srgb,var(--long) 10%,transparent)}
+  .badge.short{color:var(--short);border-color:color-mix(in srgb,var(--short) 45%,transparent);background:color-mix(in srgb,var(--short) 10%,transparent)}
+  .hero-num{padding:6px 0 18px;border-bottom:1px solid var(--line)}
+  .hero-num .v{font:500 clamp(30px,4.2vw,44px)/1.05 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+  [dir="rtl"] .hero-num .v{text-align:right}
+  .hero-num .v small{font-size:.45em;color:var(--muted);margin-inline-start:8px;letter-spacing:0}
+  .hero-num .s{margin-top:8px;color:var(--muted);font-size:14px}
+  .rows{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}
+  .row{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row .k{font-size:13px;color:var(--muted)}
+  .row .v{font:500 17px/1.2 var(--mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:start}
+  [dir="rtl"] .row .v{text-align:right}
+  .row .v .sub{display:block;margin-top:3px;font:400 12px/1.3 var(--body);color:var(--faint);direction:ltr}
+  [dir="rtl"] .row .v .sub{font-family:var(--arabic);direction:rtl}
+  .row.ok .v{color:var(--long)} .row.bad .v{color:var(--short)}
+  .targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  .targets > div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .targets .k{font:500 11px/1 var(--mono);color:var(--faint);letter-spacing:.06em}
+  .targets .v{margin-top:6px;font:500 15px/1.2 var(--mono);direction:ltr;unicode-bidi:isolate}
+  .warn{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+  .warn p{font-size:14px;padding:10px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--short) 40%,transparent);background:color-mix(in srgb,var(--short) 8%,transparent);color:#F6B4AA}
+  .warn p.info{border-color:var(--line-2);background:var(--ink-3);color:var(--muted)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:9px;border:0;text-decoration:none;background:var(--accent);color:var(--accent-ink);font:500 15px/1 var(--body);cursor:pointer}
+  [dir="rtl"] .btn{font-family:var(--arabic)}
+  .btn:hover{background:#F0C365}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .empty{color:var(--faint);font-size:14px;padding:18px 0}
+
+  /* notes + footer */
+  .notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:8px 0 40px}
+  .notes h3{font:500 15px/1.3 var(--body);margin-bottom:10px}
+  [dir="rtl"] .notes h3{font-family:var(--arabic)}
+  .notes ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:6px}
+  .notes p{color:var(--muted);font-size:14px}
+  .cta{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:40px;background:linear-gradient(180deg,var(--ink-2),var(--ink))}
+  .cta p{font:500 17px/1.4 var(--body);max-width:52ch}
+  [dir="rtl"] .cta p{font-family:var(--arabic)}
+  .cta .links{display:flex;gap:10px;flex-wrap:wrap}
+  .ghost{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:9px;border:1px solid var(--line-2);text-decoration:none;font-size:14px}
+  .ghost:hover{border-color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--faint);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .notes{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:420px){
+    .card{padding:16px}
+    .rows{grid-template-columns:minmax(0,1fr)}
+    .brand span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="https://abdulahsager2002.github.io/">AS<i>.</i> <span class="i18n" data-en="Position size &amp; risk" data-ar="حجم الصفقة والمخاطرة">Position size &amp; risk</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1 class="i18n" data-en="Size every trade from your risk — not your gut." data-ar="حدّد حجم كل صفقة من نسبة مخاطرتك — لا من إحساسك.">Size every trade from your risk — not your gut.</h1>
+    <p class="i18n" data-en="Enter your balance, risk and levels. You get the position size, margin, a liquidation check against your stop, and risk-to-reward — instantly. Free, no sign-up, and nothing leaves your browser." data-ar="أدخل رصيدك ونسبة المخاطرة ومستوياتك، فتحصل فوراً على حجم الصفقة والهامش وفحص التصفية مقابل وقف الخسارة ونسبة العائد إلى المخاطرة. مجانية، بلا تسجيل، ولا يخرج شيء من متصفحك.">Enter your balance, risk and levels. You get the position size, margin, a liquidation check against your stop, and risk-to-reward — instantly. Free, no sign-up, and nothing leaves your browser.</p>
+  </section>
+
+  <div class="grid">
+    <form class="card" id="calc" autocomplete="off" onsubmit="return false">
+      <h2 class="i18n" data-en="Your trade" data-ar="صفقتك">Your trade</h2>
+      <div class="fields">
+        <div class="field full">
+          <label for="sym" class="i18n" data-en="Pair (optional)" data-ar="الزوج (اختياري)">Pair (optional)</label>
+          <input id="sym" name="sym" type="text" placeholder="BTCUSDT" spellcheck="false" autocapitalize="characters">
+        </div>
+        <div class="field">
+          <label for="bal" class="i18n" data-en="Account balance (USDT)" data-ar="رصيد الحساب (USDT)">Account balance (USDT)</label>
+          <input id="bal" name="bal" type="text" inputmode="decimal" placeholder="1000">
+        </div>
+        <div class="field">
+          <label for="risk" class="i18n" data-en="Risk per trade (%)" data-ar="المخاطرة لكل صفقة (%)">Risk per trade (%)</label>
+          <input id="risk" name="risk" type="text" inputmode="decimal" placeholder="1">
+        </div>
+        <div class="field">
+          <label for="entry" class="i18n" data-en="Entry price" data-ar="سعر الدخول">Entry price</label>
+          <input id="entry" name="entry" type="text" inputmode="decimal" placeholder="64000">
+        </div>
+        <div class="field">
+          <label for="stop" class="i18n" data-en="Stop-loss" data-ar="وقف الخسارة">Stop-loss</label>
+          <input id="stop" name="stop" type="text" inputmode="decimal" placeholder="62500">
+        </div>
+        <div class="field">
+          <label for="tp" class="i18n" data-en="Take-profit (optional)" data-ar="جني الأرباح (اختياري)">Take-profit (optional)</label>
+          <input id="tp" name="tp" type="text" inputmode="decimal" placeholder="68000">
+        </div>
+        <div class="field">
+          <label for="lev" class="i18n" data-en="Leverage (×)" data-ar="الرافعة (×)">Leverage (×)</label>
+          <input id="lev" name="lev" type="text" inputmode="decimal" placeholder="10">
+        </div>
+        <details class="adv">
+          <summary class="i18n" data-en="Fees &amp; liquidation settings" data-ar="إعدادات الرسوم والتصفية">Fees &amp; liquidation settings</summary>
+          <div class="fields">
+            <div class="field">
+              <label for="fee" class="i18n" data-en="Fee per side (%)" data-ar="الرسوم لكل جهة (%)">Fee per side (%)</label>
+              <input id="fee" name="fee" type="text" inputmode="decimal" placeholder="0.05">
+              <span class="hint i18n" data-en="Taker on most exchanges: 0.04–0.06%" data-ar="رسوم Taker في أغلب المنصات: 0.04–0.06%">Taker on most exchanges: 0.04–0.06%</span>
+            </div>
+            <div class="field">
+              <label for="mmr" class="i18n" data-en="Maintenance margin (%)" data-ar="هامش الصيانة (%)">Maintenance margin (%)</label>
+              <input id="mmr" name="mmr" type="text" inputmode="decimal" placeholder="0.5">
+              <span class="hint i18n" data-en="Check your exchange's tier for the pair" data-ar="راجع الشريحة الخاصة بالزوج في منصتك">Check your exchange's tier for the pair</span>
+            </div>
+          </div>
+        </details>
+      </div>
+      <button type="button" class="reset i18n" id="reset" data-en="Reset" data-ar="إعادة ضبط">Reset</button>
+    </form>
+
+    <section class="card" aria-live="polite" id="out">
+      <div class="head">
+        <h2 class="i18n" style="margin:0" data-en="Result" data-ar="النتيجة">Result</h2>
+        <span class="badge" id="dir">—</span>
+      </div>
+      <div id="empty" class="empty i18n" data-en="Fill in balance, risk, entry and stop-loss to see your size." data-ar="أدخل الرصيد ونسبة المخاطرة وسعر الدخول ووقف الخسارة لترى حجم صفقتك.">Fill in balance, risk, entry and stop-loss to see your size.</div>
+      <div id="res" hidden>
+        <div class="hero-num">
+          <div class="label i18n" data-en="Position size" data-ar="حجم الصفقة">Position size</div>
+          <div class="v" id="qty">—</div>
+          <div class="s"><span class="i18n" data-en="Notional" data-ar="القيمة الاسمية">Notional</span> <span class="num" id="notional">—</span></div>
+        </div>
+        <div class="rows">
+          <div class="row"><span class="k i18n" data-en="Risk amount" data-ar="مبلغ المخاطرة">Risk amount</span><span class="v" id="riskAmt">—</span></div>
+          <div class="row"><span class="k i18n" data-en="Stop distance" data-ar="مسافة الوقف">Stop distance</span><span class="v" id="dist">—</span></div>
+          <div class="row" id="rowMargin"><span class="k i18n" data-en="Margin needed" data-ar="الهامش المطلوب">Margin needed</span><span class="v" id="margin">—</span></div>
+          <div class="row" id="rowLiq"><span class="k i18n" data-en="Est. liquidation" data-ar="سعر التصفية التقديري">Est. liquidation</span><span class="v" id="liq">—</span></div>
+          <div class="row"><span class="k i18n" data-en="Max safe leverage" data-ar="أقصى رافعة آمنة">Max safe leverage</span><span class="v" id="maxLev">—</span></div>
+          <div class="row"><span class="k i18n" data-en="Breakeven after fees" data-ar="التعادل بعد الرسوم">Breakeven after fees</span><span class="v" id="be">—</span></div>
+          <div class="row" id="rowTp"><span class="k i18n" data-en="Profit at take-profit" data-ar="الربح عند الهدف">Profit at take-profit</span><span class="v" id="tpPnl">—</span></div>
+          <div class="row" id="rowRr"><span class="k i18n" data-en="Reward : risk" data-ar="العائد : المخاطرة">Reward : risk</span><span class="v" id="rr">—</span></div>
+        </div>
+        <div class="targets" aria-label="R targets">
+          <div><div class="k">1R</div><div class="v" id="t1">—</div></div>
+          <div><div class="k">2R</div><div class="v" id="t2">—</div></div>
+          <div><div class="k">3R</div><div class="v" id="t3">—</div></div>
+        </div>
+        <div class="warn" id="warn"></div>
+        <div class="actions">
+          <button type="button" class="btn" id="copy"><span class="i18n" data-en="Copy trade plan" data-ar="انسخ خطة الصفقة">Copy trade plan</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="notes">
+    <div>
+      <h3 class="i18n" data-en="How it's calculated" data-ar="كيف تُحسب الأرقام">How it's calculated</h3>
+      <ul>
+        <li class="i18n" data-en="Size = risk amount ÷ (price distance to stop + fees on both sides). Losing at your stop costs exactly your risk." data-ar="الحجم = مبلغ المخاطرة ÷ (المسافة إلى الوقف + رسوم الدخول والخروج). الخسارة عند الوقف تساوي مبلغ مخاطرتك بالضبط.">Size = risk amount ÷ (price distance to stop + fees on both sides). Losing at your stop costs exactly your risk.</li>
+        <li class="i18n" data-en="Margin = position value ÷ leverage. Leverage changes the margin, not your risk." data-ar="الهامش = قيمة الصفقة ÷ الرافعة. الرافعة تغيّر الهامش، لا المخاطرة.">Margin = position value ÷ leverage. Leverage changes the margin, not your risk.</li>
+        <li class="i18n" data-en="Liquidation (isolated, USDT-margined) ≈ entry × (1 ∓ 1/leverage ± maintenance margin). Your stop must be hit before it." data-ar="التصفية (هامش معزول بـUSDT) ≈ الدخول × (1 ∓ 1/الرافعة ± هامش الصيانة). يجب أن يُضرب وقفك قبلها.">Liquidation (isolated, USDT-margined) ≈ entry × (1 ∓ 1/leverage ± maintenance margin). Your stop must be hit before it.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="i18n" data-en="Before you trade" data-ar="قبل أن تتداول">Before you trade</h3>
+      <p class="i18n" data-en="Educational tool, not financial advice. Liquidation here is an estimate: exchanges use tiered maintenance margin, funding and their own fee rates — always confirm the numbers on your exchange before you enter." data-ar="أداة تعليمية وليست نصيحة مالية. سعر التصفية هنا تقديري: المنصات تستخدم هامش صيانة متدرّجاً ورسوم تمويل ونسب رسوم خاصة بها — تأكد دائماً من الأرقام في منصتك قبل الدخول.">Educational tool, not financial advice. Liquidation here is an estimate: exchanges use tiered maintenance margin, funding and their own fee rates — always confirm the numbers on your exchange before you enter.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <p class="i18n" data-en="Need a custom indicator, an alert bot for your Discord or Telegram, or a trading dashboard? I build them in C# and JavaScript." data-ar="تحتاج مؤشراً خاصاً، أو بوت تنبيهات لسيرفر Discord أو قناة Telegram، أو لوحة تداول؟ أبنيها بـC# وJavaScript.">Need a custom indicator, an alert bot for your Discord or Telegram, or a trading dashboard? I build them in C# and JavaScript.</p>
+    <div class="links">
+      <a class="btn" href="mailto:abdulahsager2003@gmail.com?subject=Custom%20trading%20tool"><span class="i18n" data-en="Email me" data-ar="راسلني">Email me</span></a>
+      <a class="ghost i18n" href="https://abdulahsager2002.github.io/" data-en="See my work" data-ar="شاهد أعمالي">See my work</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="i18n" data-en="Built by Abdulah Sager · Tripoli, Libya" data-ar="من بناء عبدالله صقر · طرابلس، ليبيا">Built by Abdulah Sager · Tripoli, Libya</span>
+    <span class="i18n" data-en="Runs in your browser. No data is sent anywhere." data-ar="تعمل داخل متصفحك. لا تُرسل أي بيانات.">Runs in your browser. No data is sent anywhere.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var $ = function(id){ return document.getElementById(id); };
+  var KEYS = ['sym','bal','risk','entry','stop','tp','lev','fee','mmr'];
+  var DEFAULTS = {risk:'1', lev:'10', fee:'0.05', mmr:'0.5'};
+  var lang = 'en';
+
+  var T = {
+    en: {
+      long:'LONG', short:'SHORT', units:'units', none:'none',
+      ofBal:'of balance', perUnit:'per', tooWide:'1× — stop too wide',
+      wLiq:'Liquidation comes before your stop. Use {x}× or less.',
+      wMargin:'Margin needed is more than your balance. Raise leverage or reduce risk.',
+      wRisk:'Risk above 2% per trade. A common rule keeps it at 1–2%.',
+      wTpSide:'Take-profit is on the wrong side of your entry.',
+      wRr:'Reward is smaller than risk at this take-profit.',
+      wSame:'Entry and stop-loss can’t be the same price.',
+      copied:'Copied', copyFail:'Select and copy manually',
+      plan:{entry:'Entry', sl:'SL', tp:'TP', size:'Size', margin:'Margin', risk:'Risk', rr:'R:R', liq:'Liq ≈'}
+    },
+    ar: {
+      long:'شراء (لونغ)', short:'بيع (شورت)', units:'وحدة', none:'لا يوجد',
+      ofBal:'من الرصيد', perUnit:'لكل', tooWide:'1× — الوقف بعيد جداً',
+      wLiq:'التصفية تسبق وقف الخسارة. استخدم رافعة {x}× أو أقل.',
+      wMargin:'الهامش المطلوب أكبر من رصيدك. ارفع الرافعة أو قلّل المخاطرة.',
+      wRisk:'المخاطرة أعلى من 2% للصفقة. القاعدة الشائعة بين 1 و2%.',
+      wTpSide:'هدف الربح في الجهة الخاطئة من سعر الدخول.',
+      wRr:'العائد عند هذا الهدف أقل من المخاطرة.',
+      wSame:'لا يمكن أن يتساوى سعر الدخول ووقف الخسارة.',
+      copied:'تم النسخ', copyFail:'انسخ النص يدوياً',
+      plan:{entry:'Entry', sl:'SL', tp:'TP', size:'Size', margin:'Margin', risk:'Risk', rr:'R:R', liq:'Liq ≈'}
+    }
+  };
+
+  function parse(v){
+    if(v==null) return NaN;
+    v = String(v).trim().replace(/\s/g,'');
+    if(!v) return NaN;
+    if(v.indexOf(',')>-1 && v.indexOf('.')===-1 && /^\d+,\d+$/.test(v)) v = v.replace(',', '.');
+    else v = v.replace(/,/g,'');
+    return Number(v);
+  }
+  function val(id){ var raw = $(id).value; if(String(raw).trim()==='' && DEFAULTS[id]!==undefined) raw = DEFAULTS[id]; return parse(raw); }
+  function priceDigits(p){ p=Math.abs(p); if(p>=1000) return 2; if(p>=1) return 4; if(p>=0.01) return 6; return 8; }
+  function fmt(n, d){ if(!isFinite(n)) return '—'; return n.toLocaleString('en-US',{minimumFractionDigits:0, maximumFractionDigits:d}); }
+  function fmtP(p){ return fmt(p, priceDigits(p)); }
+  function fmtQ(q){ var a=Math.abs(q); var d = a>=1000?0 : a>=100?2 : a>=1?4 : a>=0.01?5 : 6; return fmt(q,d); }
+  function usd(n){ return fmt(n, Math.abs(n)>=1?2:4)+' USDT'; }
+  function pct(n){ return fmt(n*100, 2)+'%'; }
+  function base(sym){
+    sym = (sym||'').toUpperCase().replace(/\.P$/,'').replace(/[^A-Z0-9]/g,'');
+    if(!sym) return '';
+    var b = sym.replace(/(USDT|USDC|BUSD|USD|PERP)+$/,'');
+    return b || sym;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  var last = null;
+
+  function calc(){
+    var t = T[lang];
+    var bal=val('bal'), riskP=val('risk')/100, entry=val('entry'), stop=val('stop'), tp=val('tp'),
+        lev=val('lev'), fee=val('fee')/100, mmr=val('mmr')/100;
+    var sym = $('sym').value.trim().toUpperCase();
+    var warn = [];
+    var ok = bal>0 && riskP>0 && entry>0 && stop>0 && lev>=1 && fee>=0 && mmr>=0;
+    if(ok && entry===stop){ ok=false; warn.push(t.wSame); }
+    $('empty').hidden = ok; $('res').hidden = !ok;
+    var dir = $('dir');
+    $('warn').innerHTML = (!ok && warn.length) ? warn.map(function(w){return '<p>'+esc(w)+'</p>';}).join('') : '';
+    if(!ok){ dir.className='badge'; dir.textContent='—'; $('copy').disabled=true; last=null;
+      if(warn.length){ $('empty').hidden=false; $('empty').textContent=warn[0]; } else { $('empty').textContent=$('empty').getAttribute('data-'+lang); }
+      return; }
+    var isLong = stop < entry;
+    var dist = Math.abs(entry-stop);
+    var riskAmt = bal*riskP;
+    var qty = riskAmt / (dist + fee*(entry+stop));
+    var notional = qty*entry;
+    var margin = notional/lev;
+    var d = dist/entry;
+    var liq = isLong ? entry*(1 - 1/lev + mmr) : entry*(1 + 1/lev - mmr);
+    var maxLev = 1/(d + mmr);
+    var be = isLong ? entry*(1+fee)/(1-fee) : entry*(1-fee)/(1+fee);
+    var b = base(sym);
+    var unit = b || t.units;
+
+    dir.className = 'badge ' + (isLong?'long':'short');
+    dir.textContent = isLong ? t.long : t.short;
+    $('qty').innerHTML = esc(fmtQ(qty)) + '<small>'+esc(unit)+'</small>';
+    $('notional').textContent = usd(notional);
+    $('riskAmt').innerHTML = esc(usd(riskAmt)) + '<span class="sub">'+esc(pct(riskP)+' '+t.ofBal)+'</span>';
+    $('dist').innerHTML = esc(pct(d)) + '<span class="sub">'+esc(fmtP(dist))+'</span>';
+    $('margin').innerHTML = esc(usd(margin)) + '<span class="sub">'+esc(pct(margin/bal)+' '+t.ofBal+' · '+fmt(lev,2)+'×')+'</span>';
+    var liqBad = isLong ? !(liq < stop) : !(liq > stop);
+    $('liq').textContent = (liq>0) ? fmtP(liq) : t.none;
+    $('rowLiq').className = 'row ' + (liqBad ? 'bad':'ok');
+    $('maxLev').textContent = maxLev>=1 ? Math.floor(maxLev*10)/10 + '×' : t.tooWide;
+    $('be').textContent = fmtP(be);
+    var marginBad = margin > bal;
+    $('rowMargin').className = 'row ' + (marginBad ? 'bad':'');
+    if(liqBad) warn.push(t.wLiq.replace('{x}', maxLev>=1 ? String(Math.floor(maxLev*10)/10) : '1'));
+    if(marginBad) warn.push(t.wMargin);
+    if(riskP > 0.02) warn.push(t.wRisk);
+
+    var hasTp = tp>0, rr=NaN, tpPnl=NaN;
+    if(hasTp){
+      var right = isLong ? tp>entry : tp<entry;
+      if(!right){ warn.push(t.wTpSide); $('tpPnl').textContent='—'; $('rr').textContent='—'; $('rowRr').className='row'; }
+      else {
+        tpPnl = qty*Math.abs(tp-entry) - qty*fee*(entry+tp);
+        rr = tpPnl / riskAmt;
+        $('tpPnl').innerHTML = esc(usd(tpPnl)) + '<span class="sub">'+esc(pct(tpPnl/bal)+' '+t.ofBal)+'</span>';
+        $('rr').textContent = fmt(rr,2) + ' : 1';
+        $('rowRr').className = 'row ' + (rr>=1 ? 'ok':'bad');
+        if(rr<1) warn.push(t.wRr);
+      }
+    } else { $('tpPnl').textContent='—'; $('rr').textContent='—'; $('rowRr').className='row'; }
+    [1,2,3].forEach(function(k){ $('t'+k).textContent = fmtP(isLong ? entry + k*dist : entry - k*dist); });
+    $('warn').innerHTML = warn.map(function(w){return '<p>'+esc(w)+'</p>';}).join('');
+    $('copy').disabled = false;
+
+    var P = t.plan;
+    var parts = [ (sym||'') + (sym?' ':'') + (isLong?'LONG':'SHORT'),
+      P.entry+' '+fmtP(entry), P.sl+' '+fmtP(stop)+' ('+(isLong?'-':'+')+pct(d)+')' ];
+    if(hasTp && isFinite(rr)) parts.push(P.tp+' '+fmtP(tp));
+    parts.push(P.size+' '+fmtQ(qty)+(b?' '+b:'')+' ('+usd(notional)+')');
+    parts.push(fmt(lev,2)+'×', P.margin+' '+usd(margin), P.risk+' '+usd(riskAmt)+' ('+pct(riskP)+')');
+    if(hasTp && isFinite(rr)) parts.push(P.rr+' '+fmt(rr,2));
+    if(liq>0) parts.push(P.liq+' '+fmtP(liq));
+    last = parts.join(' · ');
+  }
+
+  function save(){ try{ var o={}; KEYS.forEach(function(k){o[k]=$(k).value;}); localStorage.setItem('as-risk', JSON.stringify(o)); }catch(e){} }
+  var EXAMPLE = {sym:'BTCUSDT', bal:'1000', risk:'1', entry:'64000', stop:'62500', tp:'68000', lev:'10'};
+  function load(){
+    var o=null;
+    try{ o=JSON.parse(localStorage.getItem('as-risk')||'null'); }catch(e){}
+    var src = o || EXAMPLE;
+    KEYS.forEach(function(k){ if(src[k]!=null) $(k).value=src[k]; });
+  }
+
+  function applyLang(l){
+    lang = l;
+    document.querySelectorAll('.i18n').forEach(function(n){ var v=n.getAttribute('data-'+l); if(v!==null) n.innerHTML=v; });
+    root.lang = l; root.dir = l==='ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===l)); });
+    document.title = l==='ar' ? 'حاسبة حجم الصفقة والمخاطرة — مجانية بلا تسجيل' : 'Position Size & Risk Calculator — free, no sign-up';
+    try{ localStorage.setItem('as-risk-lang', l); }catch(e){}
+    calc();
+  }
+
+  KEYS.forEach(function(k){ $(k).addEventListener('input', function(){ calc(); save(); }); });
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); }); });
+  $('reset').addEventListener('click', function(){ KEYS.forEach(function(k){ $(k).value=''; }); save(); calc(); });
+  $('copy').addEventListener('click', function(){
+    if(!last) return;
+    var btn = $('copy'), span = btn.querySelector('span'), orig = span.innerHTML;
+    var done = function(msg){ span.textContent = msg; setTimeout(function(){ span.innerHTML = span.getAttribute('data-'+lang) || orig; }, 1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(last).then(function(){ done(T[lang].copied); }, function(){ done(T[lang].copyFail); });
+    } else {
+      var ta=document.createElement('textarea'); ta.value=last; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(T[lang].copied); }catch(e){ done(T[lang].copyFail); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  load();
+  var saved=null; try{ saved=localStorage.getItem('as-risk-lang'); }catch(e){}
+  var q = new URLSearchParams(location.search).get('lang');
+  applyLang(q==='ar'||q==='en' ? q : (saved==='ar' ? 'ar' : 'en'));
+})();
+</script>
+</body>
+</html>
