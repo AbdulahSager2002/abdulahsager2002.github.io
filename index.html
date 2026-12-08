@@ -1,387 +1,456 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abdulah Sager — Full-Stack .NET Developer & Web Designer</title>
-<meta name="description" content="I design and hand-code marketing sites for Web3 teams, and ship production .NET / SQL Server systems real businesses run on. Tripoli, Libya — remote (UTC+2).">
-<meta property="og:title" content="Abdulah Sager — Full-Stack .NET Developer & Web Designer">
-<meta property="og:description" content="Websites that win Web3 users. Systems that run real businesses. Two live public builds inside.">
-<meta property="og:image" content="https://abdulahsager2002.github.io/xo-hero.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdulah Sager — Full-Stack .NET Developer</title>
+<meta name="description" content="Full-stack .NET developer (C#, ASP.NET Core, Blazor, SQL Server) with four business systems in daily production, including stock.modoluxury.ly and stock.bgc.ly. Native Arabic RTL. Tripoli, Libya — remote, UTC+2.">
+<meta property="og:title" content="Abdulah Sager — Full-Stack .NET Developer">
+<meta property="og:description" content="Four business systems in daily production — C#, ASP.NET Core, SQL Server and native Arabic RTL. Open to remote work.">
 <meta property="og:url" content="https://abdulahsager2002.github.io/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d14'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%236ee7b7'%3EAS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%23E6B450'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500&family=Geist+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
   :root{
-    --bg:#0a0d14; --bg2:#0d1119; --panel:#10151f; --panel2:#131926;
-    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-    --ink:#eef2f7; --ink2:#aab3c2; --ink3:#6b7688;
-    --mint:#6ee7b7; --blue:#60a5fa; --grad:linear-gradient(100deg,#6ee7b7,#60a5fa);
-    --mono:"JetBrains Mono",ui-monospace,monospace;
+    --ink:#0B0D10; --ink-2:#111418; --line:#21262E; --line-2:#2C323B;
+    --text:#EDEFF2; --muted:#8B929D; --faint:#5C636D;
+    --accent:#E6B450; --accent-ink:#1A1406;
+    --display:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --arabic:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+    --w:1120px; --gutter:32px; --section:128px;
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Inter",-apple-system,"Segoe UI",Arial,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
-  ::selection{background:rgba(110,231,183,.25)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 var(--body);
+       -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
   a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  h1,h2,h3{margin:0;font-weight:700;text-wrap:balance}
+  p{margin:0}
+  .wrap{width:min(var(--w),calc(100% - 2*var(--gutter)));margin-inline:auto}
+  .label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .link{position:relative;display:inline-block}
+  .link::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:var(--tx-origin,left);transition:transform .22s var(--ease)}
+  .link:hover::after,.link:focus-visible::after{transform:scaleX(1)}
+  [dir="rtl"] .link::after{--tx-origin:right}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 
-  /* ---------- nav ---------- */
-  nav{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    background:rgba(10,13,20,.78);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:26px}
-  .logo{font-weight:900;font-size:19px;letter-spacing:.5px}
-  .logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--ink2);font-weight:500}
-  .nav-links a{transition:color .18s}
-  .nav-links a:hover{color:var(--ink)}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
-    padding:10px 20px;border-radius:10px;transition:.2s;cursor:pointer;border:1px solid transparent;
-  }
-  .btn-grad{background:var(--grad);color:#07130d}
-  .btn-grad:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(110,231,183,.28)}
-  .btn-ghost{border-color:var(--line2);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--mint);color:var(--mint)}
-  nav .btn{padding:8px 16px;font-size:13px}
-  @media(max-width:720px){.nav-links{display:none}}
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--ink) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+  .brand{display:flex;align-items:baseline;gap:2px;font:700 18px/1 var(--display);letter-spacing:-.02em}
+  .brand i{font-style:normal;color:var(--accent)}
+  .menu{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+  .menu a:hover{color:var(--text)}
+  .lang{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;padding:3px;gap:2px;background:var(--ink-2)}
+  .lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:500 12px/1 var(--mono);letter-spacing:.06em;padding:7px 11px;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .lang button:not([aria-pressed="true"]):hover{color:var(--text)}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;padding:158px 0 96px}
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(52% 44% at 78% 12%,rgba(96,165,250,.13),transparent 62%),
-      radial-gradient(44% 40% at 12% 66%,rgba(110,231,183,.10),transparent 60%);
-  }
-  .hero::after{
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(58% 58% at 50% 30%,#000 25%,transparent 78%);
-    -webkit-mask-image:radial-gradient(58% 58% at 50% 30%,#000 25%,transparent 78%);
-  }
-  .hero .wrap{position:relative;z-index:1}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;
-    color:var(--mint);border:1px solid rgba(110,231,183,.3);background:rgba(110,231,183,.07);
-    padding:7px 15px;border-radius:99px;margin-bottom:26px;letter-spacing:.4px;
-  }
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 2.2s infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  h1{
-    font-size:clamp(38px,6.2vw,66px);font-weight:900;line-height:1.08;
-    letter-spacing:-1.5px;max-width:860px;margin-bottom:24px;
-  }
-  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--ink2);max-width:640px;margin-bottom:36px}
-  .hero p.lead b{color:var(--ink);font-weight:600}
-  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:52px}
-  .proof{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden}
-  .proof div{flex:1;min-width:180px;padding:18px 22px;border-right:1px solid var(--line)}
-  .proof div:last-child{border-right:none}
-  .proof b{display:block;font-size:17px;font-weight:800}
-  .proof span{font-size:13px;color:var(--ink3)}
-  @media(max-width:720px){.proof div{min-width:100%;border-right:none;border-bottom:1px solid var(--line)}.proof div:last-child{border-bottom:none}}
+  /* ---------- HERO ---------- */
+  .hero{padding-block:112px 24px}
+  .hero .eyebrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:40px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .hero h1{font-family:var(--display);font-size:clamp(40px,5.8vw,76px);line-height:1.02;letter-spacing:-.025em;max-width:15ch}
+  .hero h1 .lead{color:var(--text)}
+  .hero h1 .rest{color:var(--muted);font-weight:500}
+  .hero .sub{margin-top:30px;max-width:60ch;font-size:18px;color:var(--muted)}
+  .hero .sub b{color:var(--text);font-weight:500}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding-inline:22px;border-radius:8px;font:500 15px/1 var(--body);background:transparent;border:0;color:inherit;cursor:pointer;transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease)}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#F0C365}
+  .btn-ghost{border:1px solid var(--line-2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+  .btn:hover svg{transform:translateX(3px)}
+  [dir="rtl"] .btn svg{transform:scaleX(-1)}
+  [dir="rtl"] .btn{font-family:var(--arabic)}
+  [dir="rtl"] .btn:hover svg{transform:scaleX(-1) translateX(3px)}
+  .proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:88px}
+  .proof div{padding:28px 0;padding-inline-end:24px}
+  .proof div+div{border-inline-start:1px solid var(--line);padding-inline-start:28px}
+  .proof .n{font:500 30px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .proof .t{margin-top:10px;font-size:14px;color:var(--muted)}
 
-  /* ---------- sections ---------- */
-  section{padding:88px 0;position:relative}
-  .sec-head{margin-bottom:44px}
-  .sec-tag{font-family:var(--mono);font-size:12.5px;color:var(--mint);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:10px}
-  h2{font-size:clamp(27px,3.6vw,38px);font-weight:900;letter-spacing:-.8px}
-  .sec-head p{color:var(--ink2);max-width:600px;margin-top:12px;font-size:15.5px}
+  /* ---------- SECTIONS ---------- */
+  section{padding-block:var(--section)}
+  .sec-head{display:grid;grid-template-columns:4fr 8fr;gap:var(--gutter);align-items:end;margin-bottom:72px}
+  .sec-head h2{font-family:var(--display);font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.022em}
+  .sec-head p{color:var(--muted);max-width:52ch;font-size:17px}
 
-  /* ---------- live work ---------- */
-  .work{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-  @media(max-width:860px){.work{grid-template-columns:1fr}}
-  .card{
-    background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
-    transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;
-  }
-  .card:hover{transform:translateY(-5px);border-color:rgba(110,231,183,.35);box-shadow:0 22px 54px rgba(0,0,0,.45)}
-  .shot{position:relative;overflow:hidden;border-bottom:1px solid var(--line);aspect-ratio:16/9.4;background:#0c0f16}
-  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s ease}
-  .card:hover .shot img{transform:scale(1.035)}
-  .live{
-    position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;
-    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;
-    background:rgba(7,19,13,.82);color:var(--mint);border:1px solid rgba(110,231,183,.45);
-    padding:5px 12px;border-radius:99px;backdrop-filter:blur(6px);
-  }
-  .live .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);animation:pulse 2.2s infinite}
-  .card-body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
-  .card-body h3{font-size:19.5px;font-weight:800;letter-spacing:-.3px;margin-bottom:9px}
-  .card-body p{font-size:14.5px;color:var(--ink2);margin-bottom:18px;flex:1}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-  .chip{font-family:var(--mono);font-size:11.5px;color:var(--ink2);border:1px solid var(--line2);padding:4px 11px;border-radius:99px}
-  .card-link{font-weight:700;font-size:14px;color:var(--mint);display:inline-flex;align-items:center;gap:7px}
-  .card-link svg{transition:transform .2s}
-  .card-link:hover svg{transform:translate(3px,-3px)}
-  .work-note{margin-top:22px;font-size:14px;color:var(--ink3);text-align:center}
-  .work-note b{color:var(--ink2)}
+  /* work rows */
+  .case{display:grid;grid-template-columns:4fr 8fr;gap:var(--gutter);padding-block:56px;border-top:1px solid var(--line)}
+  .case:last-of-type{border-bottom:1px solid var(--line)}
+  .case .meta{display:flex;flex-direction:column;gap:18px}
+  .case .client{font:700 22px/1.2 var(--display);letter-spacing:-.015em}
+  .case .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;color:var(--muted)}
+  .case .kv dt{color:var(--faint)}
+  .case .kv dd{margin:0;color:var(--muted)}
+  .case .status{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-size:13px}
+  .case .status .dot{width:6px;height:6px;box-shadow:none}
+  .case .body{display:flex;flex-direction:column;gap:22px;max-width:66ch}
+  .case h3{font:500 22px/1.35 var(--body);letter-spacing:-.01em}
+  .case p{color:var(--muted)}
+  .case p b{color:var(--text);font-weight:500}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+  .steps div{border-top:1px solid var(--line-2);padding-top:14px}
+  .steps .label{margin-bottom:8px}
+  .steps p{font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .tags span{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:7px 9px}
+  .note{margin-top:28px;font-size:14px;color:var(--faint)}
+  .note a{color:var(--muted)}
+  .note a:hover{color:var(--text)}
+  .foundation{display:grid;grid-template-columns:4fr 8fr;gap:var(--gutter);padding-block:40px;border-bottom:1px solid var(--line)}
+  .foundation .label{margin-bottom:10px}
+  .foundation h3{font:500 22px/1.35 var(--body);letter-spacing:-.01em;max-width:24ch}
+  .foundation p{color:var(--muted);max-width:66ch}
+  .foundation p b{color:var(--text);font-weight:500}
+  [dir="rtl"] .foundation h3{font-family:var(--arabic)}
 
-  /* ---------- production systems ---------- */
-  #systems{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .sys{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:900px){.sys{grid-template-columns:1fr}}
-  .sys-card{
-    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;
-    display:flex;flex-direction:column;transition:border-color .25s,transform .25s;
-  }
-  .sys-card:hover{border-color:rgba(96,165,250,.4);transform:translateY(-4px)}
-  .sys-ico{
-    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.25);margin-bottom:18px;color:var(--blue);
-  }
-  .sys-card h3{font-size:17.5px;font-weight:800;letter-spacing:-.2px;margin-bottom:4px}
-  .sys-card .who{font-family:var(--mono);font-size:11.5px;color:var(--ink3);margin-bottom:12px}
-  .sys-card p{font-size:14px;color:var(--ink2);flex:1;margin-bottom:16px}
-  .sys-card p b{color:var(--ink);font-weight:600}
-  .sys-note{margin-top:24px;text-align:center;font-size:13.5px;color:var(--ink3)}
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+  .caps div{border-top:1px solid var(--line-2);padding-top:22px}
+  .caps h3{font:500 17px/1.3 var(--body);margin-bottom:14px}
+  .caps ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px;color:var(--muted)}
+  .caps li b{color:var(--text);font-weight:500}
 
-  /* ---------- skills ---------- */
-  .skills{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
-  .skill-row{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--line)}
-  .skill-row:last-child{border-bottom:none}
-  .skill-row .k{
-    padding:18px 24px;font-weight:800;font-size:14px;background:rgba(255,255,255,.02);
-    border-right:1px solid var(--line);display:flex;align-items:center;gap:10px;
-  }
-  .skill-row .k .sq{width:8px;height:8px;border-radius:2.5px;background:var(--grad);flex-shrink:0}
-  .skill-row .v{padding:18px 24px;font-size:14px;color:var(--ink2)}
-  .skill-row .v b{color:var(--ink);font-weight:600}
-  @media(max-width:720px){.skill-row{grid-template-columns:1fr}.skill-row .k{border-right:none;border-bottom:1px dashed var(--line);padding-bottom:10px}.skill-row .v{padding-top:12px}}
+  /* arabic block */
+  .rtl-block{display:grid;grid-template-columns:7fr 5fr;gap:var(--gutter);align-items:center;border:1px solid var(--line);border-radius:12px;padding:56px;background:var(--ink-2)}
+  .rtl-block h2{font-family:var(--display);font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-.02em}
+  .rtl-block p{margin-top:18px;color:var(--muted);max-width:52ch}
+  .rtl-block .try{margin-top:28px}
+  .glyph{font-family:var(--arabic);font-size:clamp(56px,7vw,104px);line-height:1;color:var(--accent);text-align:end;direction:rtl;font-weight:600;letter-spacing:0}
+  .glyph small{display:block;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:18px;direction:ltr;text-align:end}
+  [dir="rtl"] .glyph small{direction:rtl}
 
-  /* ---------- services ---------- */
-  #services{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .srv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media(max-width:900px){.srv{grid-template-columns:1fr}}
-  .srv-card{
-    position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 26px;
-    transition:border-color .25s,transform .25s;overflow:hidden;
-  }
-  .srv-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;background:var(--grad);opacity:0;transition:opacity .25s}
-  .srv-card:hover{border-color:rgba(110,231,183,.35);transform:translateY(-4px)}
-  .srv-card:hover::before{opacity:1}
-  .srv-num{font-family:var(--mono);font-size:12px;color:var(--mint);letter-spacing:1px;display:block;margin-bottom:14px}
-  .srv-card h3{font-size:18px;font-weight:800;letter-spacing:-.2px;margin-bottom:10px}
-  .srv-card p{font-size:14px;color:var(--ink2)}
-  .srv-card p b{color:var(--ink);font-weight:600}
+  /* contact */
+  .contact h2{font-family:var(--display);font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.025em;max-width:18ch}
+  .contact .lines{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin-top:56px;border-top:1px solid var(--line);padding-top:32px}
+  .contact .lines .label{margin-bottom:10px}
+  .contact .lines a{font-size:16px}
+  footer{border-top:1px solid var(--line);padding-block:28px;font-size:13px;color:var(--faint)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-  /* ---------- contact ---------- */
-  #contact{padding:110px 0 90px;text-align:center;position:relative}
-  #contact::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(46% 52% at 50% 42%,rgba(110,231,183,.09),transparent 68%);
-  }
-  #contact .wrap{position:relative;z-index:1}
-  #contact h2{font-size:clamp(30px,4.6vw,46px);margin-bottom:16px}
-  #contact .sub{color:var(--ink2);max-width:520px;margin:0 auto 36px;font-size:16px}
-  .contact-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:34px}
-  .btn-lg{padding:15px 30px;font-size:15.5px;border-radius:12px}
-  .soc{display:flex;gap:22px;justify-content:center;font-size:14px;color:var(--ink2);font-weight:600}
-  .soc a{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
-  .soc a:hover{color:var(--mint)}
-  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-size:13px;color:var(--ink3)}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-  footer b{color:var(--ink2);font-weight:600}
+  /* ---------- RTL / ARABIC ---------- */
+  [dir="rtl"] body,[dir="rtl"] .hero h1,[dir="rtl"] .sec-head h2,[dir="rtl"] .case .client,[dir="rtl"] .contact h2,[dir="rtl"] .rtl-block h2,[dir="rtl"] .brand{font-family:var(--arabic);letter-spacing:0}
+  [dir="rtl"] .hero h1{line-height:1.22;font-size:clamp(36px,5.4vw,72px);font-weight:600}
+  [dir="rtl"] .sec-head h2,[dir="rtl"] .contact h2,[dir="rtl"] .rtl-block h2{line-height:1.25;font-weight:600}
+  [dir="rtl"] .case .client{font-weight:600;line-height:1.35}
+  [dir="rtl"] .case h3,[dir="rtl"] .caps h3{font-family:var(--arabic)}
+  [dir="rtl"] .label,[dir="rtl"] .tags span,[dir="rtl"] .lang button{letter-spacing:0}
+  [dir="rtl"] .label{font-family:var(--arabic);font-size:13px;font-weight:500}
+  [dir="rtl"] .steps .label,[dir="rtl"] .contact .lines .label{font-family:var(--arabic)}
+  [dir="rtl"] .hero .sub,[dir="rtl"] .sec-head p,[dir="rtl"] .case p,[dir="rtl"] .caps ul,[dir="rtl"] .rtl-block p{font-size:1.04em}
+  .i18n[data-ar]{transition:opacity .18s var(--ease)}
+  .switching .i18n{opacity:0}
 
-  /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  /* ---------- MOTION ---------- */
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    :root{--section:88px;--gutter:20px}
+    .menu{display:none}
+    .hero{padding-block:72px 16px}
+    .proof{grid-template-columns:1fr;margin-top:64px}
+    .proof div{padding:22px 0;padding-inline:0!important;border-inline-start:0!important;border-top:1px solid var(--line)}
+    .proof div:first-child{border-top:0}
+    .sec-head,.case,.foundation,.rtl-block{grid-template-columns:1fr}
+    .sec-head{gap:16px;margin-bottom:48px}
+    .steps,.caps{grid-template-columns:1fr}
+    .rtl-block{padding:32px}
+    .glyph{text-align:start;margin-top:8px}
+    .glyph small{text-align:start}
+    .contact .lines{grid-template-columns:1fr 1fr;gap:24px}
+  }
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="nav-in">
-    <a class="logo" href="#top">AS<em>.</em></a>
-    <div class="nav-links">
-      <a href="#work">Live work</a>
-      <a href="#systems">Production systems</a>
-      <a href="#skills">Skills</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <a class="btn btn-ghost" href="Abdulah_Sager_CV.pdf" download>Download CV</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
+<header class="nav">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>ABDULAH SAGER · TRIPOLI, LIBYA · REMOTE (UTC+2)</span>
-    <h1>Websites that win <span class="g">Web3 users</span>.<br>Systems that run <span class="g">real businesses</span>.</h1>
-    <p class="lead">I design and hand-code marketing sites for funded crypto teams — <b>concept-first, dependency-free</b> — and ship production .NET / SQL Server systems that companies use every single day.</p>
-    <div class="cta-row">
-      <a class="btn btn-grad" href="#work">See live work
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="Abdulah_Sager_CV.pdf" download>Download CV (PDF)</a>
-    </div>
-    <div class="proof reveal">
-      <div><b>2 live builds</b><span>public Web3 concepts, hand-coded</span></div>
-      <div><b>In production</b><span>ERP reporting used daily by a pharma company</span></div>
-      <div><b>300+ tables</b><span>largest ERP database mapped &amp; queried</span></div>
-      <div><b>AR ⇄ EN</b><span>native Arabic RTL localization</span></div>
+    <a class="brand" href="#top" aria-label="Abdulah Sager — home">AS<i>.</i></a>
+    <nav class="menu" aria-label="Sections">
+      <a class="link i18n" href="#work" data-en="Work" data-ar="الأعمال">Work</a>
+      <a class="link i18n" href="#capabilities" data-en="Capabilities" data-ar="القدرات">Capabilities</a>
+      <a class="link i18n" href="#arabic" data-en="Arabic" data-ar="العربية">Arabic</a>
+      <a class="link i18n" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
     </div>
   </div>
 </header>
 
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">01 · Live work</span>
-      <h2>Don't take my word for it — click it.</h2>
-      <p>Both concepts below are live, public, and were built <em>unasked</em> — my way of pitching real teams with working proof instead of promises.</p>
-    </div>
-    <div class="work">
-      <article class="card reveal">
-        <a class="shot" href="https://abdulahsager2002.github.io/xo-market-concept/" target="_blank" rel="noopener">
-          <span class="live"><span class="dot"></span>LIVE</span>
-          <img src="xo-hero.png" alt="XO Market redesign concept — dark hero with lime accents and live market cards" loading="lazy">
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="label i18n" data-en="Available for remote work" data-ar="متاح للعمل عن بُعد">Available for remote work</span>
+        <span class="label i18n" data-en="Tripoli · UTC+2" data-ar="طرابلس · UTC+2">Tripoli · UTC+2</span>
+      </div>
+      <h1>
+        <span class="lead i18n" data-en="I design and build the software businesses run on." data-ar="أصمّم وأبني البرمجيات التي تدير بها الشركات أعمالها.">I design and build the software businesses run on.</span>
+      </h1>
+      <p class="sub i18n" data-en="<b>Web apps, business systems and marketing sites — in English and native Arabic.</b> Full-stack .NET developer with four systems in daily production — an ERP reporting layer at a pharmaceutical company, a retail platform and a live web inventory system for a ceramics retailer, and a medical-stock system for a medical supplies company. I take the whole product from database schema to finished screens, and I design right-to-left as a first-class system, not an afterthought." data-ar="<b>تطبيقات ويب، أنظمة أعمال، ومواقع تسويقية — بالإنجليزية وبعربية أصيلة.</b> مطوّر .NET متكامل لديه أربعة أنظمة تعمل يومياً في الإنتاج — طبقة تقارير لنظام ERP في شركة أدوية، ومنصة إدارة ونظام مخزون ويب حيّ لشركة سيراميك، ونظام مخزون طبي لشركة مستلزمات طبية. أتولّى المنتج كاملاً من تصميم قاعدة البيانات حتى الشاشات النهائية، وأصمّم الواجهات العربية كنظام أصيل لا كترجمة لاحقة."><b>Web apps, business systems and marketing sites — in English and native Arabic.</b> Full-stack .NET developer with four systems in daily production — an ERP reporting layer at a pharmaceutical company, a retail platform and a live web inventory system for a ceramics retailer, and a medical-stock system for a medical supplies company. I take the whole product from database schema to finished screens, and I design right-to-left as a first-class system, not an afterthought.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:abdulahsager2003@gmail.com?subject=Project%20inquiry">
+          <span class="i18n" data-en="Start a project" data-ar="ابدأ مشروعاً">Start a project</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
-        <div class="card-body">
-          <h3>XO Market — full redesign concept</h3>
-          <p>Complete marketing-site concept for a $6M-funded prediction-markets protocol: live market cards with price sparklines, creator journey, working FAQ. Every line hand-written — zero frameworks, zero dependencies.</p>
-          <div class="chips"><span class="chip">Design</span><span class="chip">HTML/CSS/JS</span><span class="chip">Web3</span><span class="chip">0 dependencies</span></div>
-          <a class="card-link" href="https://abdulahsager2002.github.io/xo-market-concept/" target="_blank" rel="noopener">Open the live concept
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
+        <a class="btn btn-ghost" href="#work"><span class="i18n" data-en="See the work" data-ar="اطّلع على الأعمال">See the work</span></a>
+      </div>
+
+      <div class="proof" aria-label="Proof points">
+        <div><div class="n">4</div><div class="t i18n" data-en="systems in daily production at real companies" data-ar="أنظمة تعمل يومياً في شركات حقيقية">systems in daily production at real companies</div></div>
+        <div><div class="n">300+</div><div class="t i18n" data-en="ERP tables reverse-engineered, documented and queried" data-ar="جدول ERP جرى تحليله وتوثيقه والاستعلام منه">ERP tables reverse-engineered, documented and queried</div></div>
+        <div><div class="n">AR ⇄ EN</div><div class="t i18n" data-en="bilingual, right-to-left interfaces designed natively — this page included" data-ar="واجهات ثنائية اللغة مصممة أصلاً لليمين — بما فيها هذه الصفحة">bilingual, right-to-left interfaces designed natively — this page included</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="i18n" data-en="Systems that are in use right now." data-ar="أنظمة قيد الاستخدام الآن.">Systems that are in use right now.</h2>
+        <p class="i18n" data-en="Not demos. Each of these is opened every working day by people who depend on it. Client codebases are private, so I walk through architecture and screens on a call." data-ar="ليست نماذج تجريبية. كل نظام هنا يُفتح كل يوم عمل من أشخاص يعتمدون عليه. أكواد العملاء خاصة، لذلك أعرض البنية والشاشات في مكالمة.">Not demos. Each of these is opened every working day by people who depend on it. Client codebases are private, so I walk through architecture and screens on a call.</p>
+      </div>
+
+      <article class="case">
+        <div class="meta">
+          <div class="client i18n" data-en="AL-ELMIA Pharma" data-ar="العلمية للأدوية">AL-ELMIA Pharma</div>
+          <span class="status"><span class="dot" aria-hidden="true"></span><span class="i18n" data-en="In production · 2025 – now" data-ar="في الإنتاج · 2025 – الآن">In production · 2025 – now</span></span>
+          <dl class="kv">
+            <dt class="i18n" data-en="Sector" data-ar="القطاع">Sector</dt><dd class="i18n" data-en="Pharmaceutical &amp; medical equipment distribution" data-ar="توزيع أدوية ومعدات طبية">Pharmaceutical &amp; medical equipment distribution</dd>
+            <dt class="i18n" data-en="Role" data-ar="الدور">Role</dt><dd class="i18n" data-en="Sole developer — analysis to delivery" data-ar="المطوّر الوحيد — من التحليل حتى التسليم">Sole developer — analysis to delivery</dd>
+            <dt class="i18n" data-en="Stack" data-ar="التقنيات">Stack</dt><dd>C# · .NET · SQL Server</dd>
+          </dl>
+        </div>
+        <div class="body">
+          <h3 class="i18n" data-en="An ERP reporting layer that became the management team's daily decision tool." data-ar="طبقة تقارير فوق نظام ERP صارت أداة القرار اليومية لإدارة الشركة.">An ERP reporting layer that became the management team's daily decision tool.</h3>
+          <div class="steps">
+            <div><div class="label i18n" data-en="Problem" data-ar="المشكلة">Problem</div><p class="i18n" data-en="The ERP's native reporting was weak. Managers assembled the numbers by hand — hours of work for every question." data-ar="تقارير نظام الـERP الأصلية كانت ضعيفة، فكان المديرون يجمّعون الأرقام يدوياً — ساعات عمل لكل سؤال.">The ERP's native reporting was weak. Managers assembled the numbers by hand — hours of work for every question.</p></div>
+            <div><div class="label i18n" data-en="Build" data-ar="الحل">Build</div><p class="i18n" data-en="Reverse-engineered a <b>300+ table database</b>, documented its core relationships, then wrote optimized <b>stored procedures and views</b> and C#/.NET screens simple enough for non-technical staff." data-ar="حلّلت قاعدة بيانات من <b>أكثر من 300 جدول</b> ووثّقت علاقاتها الأساسية، ثم كتبت <b>إجراءات مخزّنة وعروضاً محسّنة</b> وشاشات C#/.NET بسيطة تكفي لغير التقنيين.">Reverse-engineered a <b>300+ table database</b>, documented its core relationships, then wrote optimized <b>stored procedures and views</b> and C#/.NET screens simple enough for non-technical staff.</p></div>
+            <div><div class="label i18n" data-en="Outcome" data-ar="النتيجة">Outcome</div><p class="i18n" data-en="Reports that took hours are now <b>on demand</b>. The system replaced the ERP's reporting entirely and is used every day." data-ar="التقارير التي كانت تستغرق ساعات صارت <b>فورية</b>. النظام حلّ محل تقارير الـERP بالكامل ويُستخدم يومياً.">Reports that took hours are now <b>on demand</b>. The system replaced the ERP's reporting entirely and is used every day.</p></div>
+          </div>
+          <div class="tags"><span>SQL Server</span><span>Stored procedures</span><span>Views</span><span>Query tuning</span><span>C# / .NET</span></div>
         </div>
       </article>
-      <article class="card reveal">
-        <a class="shot" href="https://abdulahsager2002.github.io/bundle-arabic-concept/" target="_blank" rel="noopener">
-          <span class="live"><span class="dot"></span>LIVE</span>
-          <img src="bundle-ar.png" alt="Bundle homepage rebuilt in native Arabic with full RTL layout" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Bundle in Arabic — RTL localization</h3>
-          <p>A funded rewards platform's homepage rebuilt in native Arabic: full RTL mirroring of the design system, marketing-grade copy (not machine translation), and a live EN&nbsp;⇄&nbsp;AR toggle in the corner.</p>
-          <div class="chips"><span class="chip">Arabic RTL</span><span class="chip">Localization</span><span class="chip">i18n</span><span class="chip">Live toggle</span></div>
-          <a class="card-link" href="https://abdulahsager2002.github.io/bundle-arabic-concept/" target="_blank" rel="noopener">Open the live concept
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
+
+      <article class="case">
+        <div class="meta">
+          <div class="client i18n" data-en="Modo Luxury" data-ar="مودو لكجري">Modo Luxury</div>
+          <span class="status"><span class="dot" aria-hidden="true"></span><span class="i18n" data-en="In production · 2024" data-ar="في الإنتاج · 2024">In production · 2024</span></span>
+          <dl class="kv">
+            <dt class="i18n" data-en="Sector" data-ar="القطاع">Sector</dt><dd class="i18n" data-en="Ceramics &amp; flooring retail" data-ar="تجارة السيراميك والأرضيات">Ceramics &amp; flooring retail</dd>
+            <dt class="i18n" data-en="Role" data-ar="الدور">Role</dt><dd class="i18n" data-en="Sole developer — schema to screens" data-ar="المطوّر الوحيد — من قاعدة البيانات حتى الشاشات">Sole developer — schema to screens</dd>
+            <dt class="i18n" data-en="Stack" data-ar="التقنيات">Stack</dt><dd>C# · .NET Framework · SQL Server</dd>
+          </dl>
+        </div>
+        <div class="body">
+          <h3 class="i18n" data-en="One desktop platform for inventory, accounting and production — replacing three disconnected workflows." data-ar="منصة سطح مكتب واحدة للمخزون والمحاسبة والإنتاج — بدل ثلاث عمليات منفصلة.">One desktop platform for inventory, accounting and production — replacing three disconnected workflows.</h3>
+          <div class="steps">
+            <div><div class="label i18n" data-en="Problem" data-ar="المشكلة">Problem</div><p class="i18n" data-en="Stock, money and production lived in separate places. Nobody had one trustworthy picture of the business." data-ar="المخزون والمال والإنتاج في أماكن منفصلة، ولا أحد يملك صورة واحدة موثوقة عن المتجر.">Stock, money and production lived in separate places. Nobody had one trustworthy picture of the business.</p></div>
+            <div><div class="label i18n" data-en="Build" data-ar="الحل">Build</div><p class="i18n" data-en="Designed the SQL Server schema with <b>stored procedures and triggers</b> enforcing transactional integrity, added <b>role-based access</b>, and unified every module under automated financial reporting." data-ar="صمّمت قاعدة SQL Server مع <b>إجراءات مخزّنة ومحفّزات</b> تضمن سلامة المعاملات، وأضفت <b>صلاحيات حسب الدور</b>، ووحّدت كل الوحدات تحت تقارير مالية آلية.">Designed the SQL Server schema with <b>stored procedures and triggers</b> enforcing transactional integrity, added <b>role-based access</b>, and unified every module under automated financial reporting.</p></div>
+            <div><div class="label i18n" data-en="Outcome" data-ar="النتيجة">Outcome</div><p class="i18n" data-en="A single source of truth the retailer still runs on today." data-ar="مصدر حقيقة واحد ما زال المتجر يعمل عليه حتى اليوم.">A single source of truth the retailer still runs on today.</p></div>
+          </div>
+          <div class="tags"><span>Schema design</span><span>Triggers</span><span>Transactions</span><span>RBAC</span><span>Financial reporting</span></div>
         </div>
       </article>
-    </div>
-    <p class="work-note reveal"><b>This site is part of the portfolio too</b> — hand-coded, single file, no frameworks. View source.</p>
-  </div>
-</section>
 
-<section id="systems">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">02 · Production systems</span>
-      <h2>Software businesses actually run on.</h2>
-      <p>Beyond marketing sites, I build the .NET / SQL Server systems behind the counter — used daily by real staff, in production right now.</p>
-    </div>
-    <div class="sys">
-      <article class="sys-card reveal">
-        <div class="sys-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
-        <h3>ERP-Integrated Reporting</h3>
-        <div class="who">AL-ELMIA PHARMA · IN PRODUCTION · 2025–NOW</div>
-        <p>A pharmaceutical company's ERP had weak reporting — so we built a dedicated reporting layer on top of its <b>300+ table database</b>. Optimized stored procedures turned hours of manual assembly into <b>one click</b>. Management uses it daily.</p>
-        <div class="chips"><span class="chip">C#</span><span class="chip">.NET</span><span class="chip">SQL Server</span></div>
+      <article class="case">
+        <div class="meta">
+          <div class="client i18n" data-en="modoStock — Modo Luxury" data-ar="modoStock — مودو لكجري">modoStock — Modo Luxury</div>
+          <span class="status"><span class="dot" aria-hidden="true"></span><span class="i18n" data-en="Live web app · stock.modoluxury.ly" data-ar="تطبيق ويب حيّ · stock.modoluxury.ly">Live web app · stock.modoluxury.ly</span></span>
+          <dl class="kv">
+            <dt class="i18n" data-en="Type" data-ar="النوع">Type</dt><dd class="i18n" data-en="Multi-warehouse web inventory system" data-ar="نظام مخزون ويب متعدد المستودعات">Multi-warehouse web inventory system</dd>
+            <dt class="i18n" data-en="Languages" data-ar="اللغات">Languages</dt><dd class="i18n" data-en="Arabic &amp; English" data-ar="عربي وإنجليزي">Arabic &amp; English</dd>
+            <dt class="i18n" data-en="Stack" data-ar="التقنيات">Stack</dt><dd>ASP.NET Core · EF Core · Identity · SQL Server</dd>
+          </dl>
+        </div>
+        <div class="body">
+          <h3 class="i18n" data-en="The retailer's stock, moved to the browser — every warehouse and every movement on one live system." data-ar="مخزون المتجر انتقل إلى المتصفح — كل مستودع وكل حركة على نظام حيّ واحد.">The retailer's stock, moved to the browser — every warehouse and every movement on one live system.</h3>
+          <div class="steps">
+            <div><div class="label i18n" data-en="Problem" data-ar="المشكلة">Problem</div><p class="i18n" data-en="Stock lived on one desktop machine. Staff on the floor and in the warehouses could not see it, and every movement depended on one person." data-ar="المخزون كان محصوراً في جهاز واحد، وموظفو الصالة والمستودعات لا يرونه، وكل حركة تعتمد على شخص واحد.">Stock lived on one desktop machine. Staff on the floor and in the warehouses could not see it, and every movement depended on one person.</p></div>
+            <div><div class="label i18n" data-en="Build" data-ar="الحل">Build</div><p class="i18n" data-en="Stock balances per warehouse; <b>receipts, issues and transfers with reversals</b>, batch tracking and a full stock ledger; barcode scanning; audit log; employee sign-up with an approval gate and role/claim policies. Arabic and English, deployed on the company's own domain." data-ar="أرصدة مخزون لكل مستودع؛ <b>إدخال وصرف وتحويل مع إمكانية العكس</b>، تتبع دفعات ودفتر مخزون كامل؛ قراءة باركود؛ سجل تدقيق؛ تسجيل موظفين مع بوابة اعتماد وصلاحيات حسب الدور. عربي وإنجليزي، منشور على نطاق الشركة.">Stock balances per warehouse; <b>receipts, issues and transfers with reversals</b>, batch tracking and a full stock ledger; barcode scanning; audit log; employee sign-up with an approval gate and role/claim policies. Arabic and English, deployed on the company's own domain.</p></div>
+            <div><div class="label i18n" data-en="Outcome" data-ar="النتيجة">Outcome</div><p class="i18n" data-en="In daily use at &lt;a class=&quot;link&quot; href=&quot;https://stock.modoluxury.ly&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;stock.modoluxury.ly&lt;/a&gt;. Now growing into a full ERP — sales, purchasing, customer and supplier accounts, general ledger — backed by an integration test suite." data-ar="قيد الاستخدام اليومي على &lt;a class=&quot;link&quot; href=&quot;https://stock.modoluxury.ly&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;stock.modoluxury.ly&lt;/a&gt;. ويتوسّع الآن إلى ERP كامل — مبيعات، مشتريات، حسابات عملاء وموردين، ودفتر أستاذ عام — مدعوم بمجموعة اختبارات تكامل.">In daily use at <a class="link" href="https://stock.modoluxury.ly" target="_blank" rel="noopener">stock.modoluxury.ly</a>. Now growing into a full ERP — sales, purchasing, customer and supplier accounts, general ledger — backed by an integration test suite.</p></div>
+          </div>
+          <div class="tags"><span>ASP.NET Core</span><span>EF Core</span><span>Identity</span><span>Barcode</span><span>Stock ledger</span><span>Live deployment</span><span>AR / EN</span></div>
+        </div>
       </article>
-      <article class="sys-card reveal">
-        <div class="sys-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
-        <h3>Retail Management System</h3>
-        <div class="who">MODO LUXURY · CERAMICS &amp; FLOORING · 2024</div>
-        <p>The retailer's <b>complete desktop business system</b>: inventory, accounting and production in one platform. SQL Server schema with <b>triggers, stored procedures and transactional integrity</b>, unified under automated financial reporting.</p>
-        <div class="chips"><span class="chip">C#</span><span class="chip">.NET Framework</span><span class="chip">SQL Server</span></div>
-      </article>
-      <article class="sys-card reveal">
-        <div class="sys-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 20v-6M15 20v-6"/></svg></div>
-        <h3>Business Management Platform</h3>
-        <div class="who">ASP.NET CORE MVC · MULTI-MODULE</div>
-        <p><b>POS with barcode &amp; shift management</b>, invoicing, stock ledger, payroll and banking — Repository + Unit of Work architecture, Identity RBAC with a <b>full audit trail</b>, and Arabic/English localization built in.</p>
-        <div class="chips"><span class="chip">ASP.NET Core</span><span class="chip">EF Core</span><span class="chip">Identity</span></div>
-      </article>
-    </div>
-    <p class="sys-note reveal">Client systems are private codebases — I'm happy to walk through the architecture and screens on a call.</p>
-  </div>
-</section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">03 · Skills</span>
-      <h2>The toolbox.</h2>
-    </div>
-    <div class="skills reveal">
-      <div class="skill-row"><div class="k"><span class="sq"></span>Backend</div><div class="v"><b>C#, ASP.NET Core MVC, Blazor Server</b>, Entity Framework Core, ASP.NET Identity, .NET Framework, Web API, async programming</div></div>
-      <div class="skill-row"><div class="k"><span class="sq"></span>Databases</div><div class="v"><b>SQL Server</b> (stored procedures, triggers, transactions, Agent jobs, mirroring &amp; replication, performance tuning), MySQL, PostgreSQL, SQLite</div></div>
-      <div class="skill-row"><div class="k"><span class="sq"></span>Frontend</div><div class="v">HTML, CSS/SCSS, JavaScript, jQuery, Bootstrap, Razor Pages, responsive layouts, <b>Arabic RTL interfaces</b></div></div>
-      <div class="skill-row"><div class="k"><span class="sq"></span>Architecture</div><div class="v"><b>Clean Architecture</b>, SOLID, Repository Pattern, Unit of Work, Dependency Injection, DTOs &amp; AutoMapper, system analysis &amp; design</div></div>
-      <div class="skill-row"><div class="k"><span class="sq"></span>Tools</div><div class="v">Visual Studio 2022, Git &amp; GitHub, Crystal Reports, QR/barcode integration, deployment &amp; hosting (IIS, cPanel)</div></div>
-    </div>
-  </div>
-</section>
+      <article class="case">
+        <div class="meta">
+          <div class="client i18n" data-en="Al-Bara'a Medical Supplies" data-ar="البراعة للمستلزمات الطبية">Al-Bara'a Medical Supplies</div>
+          <span class="status"><span class="dot" aria-hidden="true"></span><span class="i18n" data-en="Live web app · stock.bgc.ly · 2026" data-ar="تطبيق ويب حيّ · stock.bgc.ly · 2026">Live web app · stock.bgc.ly · 2026</span></span>
+          <dl class="kv">
+            <dt class="i18n" data-en="Sector" data-ar="القطاع">Sector</dt><dd class="i18n" data-en="Medical supplies distribution" data-ar="توزيع مستلزمات طبية">Medical supplies distribution</dd>
+            <dt class="i18n" data-en="Type" data-ar="النوع">Type</dt><dd class="i18n" data-en="Web inventory system + desktop purchasing app" data-ar="نظام مخزون ويب + تطبيق مشتريات سطح مكتب">Web inventory system + desktop purchasing app</dd>
+            <dt class="i18n" data-en="Stack" data-ar="التقنيات">Stack</dt><dd>ASP.NET Core · EF Core · WinForms · SQL Server</dd>
+          </dl>
+        </div>
+        <div class="body">
+          <h3 class="i18n" data-en="Two front doors to one stock ledger: a web system for the warehouses and a desktop app for purchasing." data-ar="بابان لدفتر مخزون واحد: نظام ويب للمستودعات وتطبيق سطح مكتب للمشتريات.">Two front doors to one stock ledger: a web system for the warehouses and a desktop app for purchasing.</h3>
+          <div class="steps">
+            <div><div class="label i18n" data-en="Problem" data-ar="المشكلة">Problem</div><p class="i18n" data-en="A medical supplies distributor needed warehouse staff, purchasing and management on the same numbers — with every movement traceable to a person." data-ar="شركة توزيع مستلزمات طبية احتاجت أن يعمل موظفو المستودعات والمشتريات والإدارة على الأرقام نفسها — مع تتبع كل حركة إلى صاحبها.">A medical supplies distributor needed warehouse staff, purchasing and management on the same numbers — with every movement traceable to a person.</p></div>
+            <div><div class="label i18n" data-en="Build" data-ar="الحل">Build</div><p class="i18n" data-en="Web: multi-warehouse balances, <b>receipts, issues and transfers as transactional services</b>, barcode scanning, audit log, employee approval and roles, Arabic/English. Desktop: purchase invoices, suppliers, stores and reports on <b>SQL Server stored procedures</b>." data-ar="الويب: أرصدة متعددة المستودعات، <b>إدخال وصرف وتحويل كخدمات معاملاتية</b>، قراءة باركود، سجل تدقيق، اعتماد الموظفين والصلاحيات، عربي/إنجليزي. سطح المكتب: فواتير الشراء والموردون والمخازن والتقارير على <b>إجراءات SQL Server المخزّنة</b>.">Web: multi-warehouse balances, <b>receipts, issues and transfers as transactional services</b>, barcode scanning, audit log, employee approval and roles, Arabic/English. Desktop: purchase invoices, suppliers, stores and reports on <b>SQL Server stored procedures</b>.</p></div>
+            <div><div class="label i18n" data-en="Outcome" data-ar="النتيجة">Outcome</div><p class="i18n" data-en="Live at &lt;a class=&quot;link&quot; href=&quot;https://stock.bgc.ly&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;stock.bgc.ly&lt;/a&gt; since early 2026, on the company's own server." data-ar="يعمل على &lt;a class=&quot;link&quot; href=&quot;https://stock.bgc.ly&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;stock.bgc.ly&lt;/a&gt; منذ مطلع 2026 على خادم الشركة الخاص.">Live at <a class="link" href="https://stock.bgc.ly" target="_blank" rel="noopener">stock.bgc.ly</a> since early 2026, on the company's own server.</p></div>
+          </div>
+          <div class="tags"><span>ASP.NET Core</span><span>WinForms</span><span>Barcode</span><span>Stored procedures</span><span>Live deployment</span><span>AR / EN</span></div>
+        </div>
+      </article>
 
-<section id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">04 · Services</span>
-      <h2>Three ways I can help.</h2>
-    </div>
-    <div class="srv">
-      <article class="srv-card reveal">
-        <span class="srv-num">/01</span>
-        <h3>Marketing sites for Web3 teams</h3>
-        <p>Concept-first: <b>I build a live sample before you pay anything</b>. Fast, dependency-free pages that explain your protocol and convert — like the two live builds above.</p>
+      <article class="case">
+        <div class="meta">
+          <div class="client i18n" data-en="Business Management Platform" data-ar="منصة إدارة الأعمال">Business Management Platform</div>
+          <span class="status"><span class="dot" aria-hidden="true"></span><span class="i18n" data-en="Multi-module web platform" data-ar="منصة ويب متعددة الوحدات">Multi-module web platform</span></span>
+          <dl class="kv">
+            <dt class="i18n" data-en="Type" data-ar="النوع">Type</dt><dd class="i18n" data-en="Product build — ASP.NET Core MVC" data-ar="منتج متكامل — ASP.NET Core MVC">Product build — ASP.NET Core MVC</dd>
+            <dt class="i18n" data-en="Languages" data-ar="اللغات">Languages</dt><dd class="i18n" data-en="Arabic &amp; English, switchable" data-ar="عربي وإنجليزي بتبديل حيّ">Arabic &amp; English, switchable</dd>
+            <dt class="i18n" data-en="Stack" data-ar="التقنيات">Stack</dt><dd>ASP.NET Core · EF Core · Identity · SQL Server</dd>
+          </dl>
+        </div>
+        <div class="body">
+          <h3 class="i18n" data-en="Point of sale, invoicing, inventory, payroll and banking in one audited system." data-ar="نقاط بيع وفوترة ومخزون ورواتب وبنوك في نظام واحد مُدقَّق.">Point of sale, invoicing, inventory, payroll and banking in one audited system.</h3>
+          <div class="steps">
+            <div><div class="label i18n" data-en="Scope" data-ar="النطاق">Scope</div><p class="i18n" data-en="POS with <b>shift management and barcode scanning</b>, sales and purchase invoicing, stock ledger, customers and suppliers, expenses, payroll, banking and financial reports." data-ar="نقاط بيع مع <b>إدارة ورديات وقراءة باركود</b>، فواتير بيع وشراء، دفتر مخزون، عملاء وموردون، مصروفات، رواتب، بنوك وتقارير مالية.">POS with <b>shift management and barcode scanning</b>, sales and purchase invoicing, stock ledger, customers and suppliers, expenses, payroll, banking and financial reports.</p></div>
+            <div><div class="label i18n" data-en="Architecture" data-ar="البنية">Architecture</div><p class="i18n" data-en="Repository + Unit of Work layers, ASP.NET Core Identity with <b>role-based access and a full audit trail</b>, dynamic pricing and email notifications for operational workflows." data-ar="طبقات Repository + Unit of Work، وIdentity مع <b>صلاحيات حسب الدور وسجل تدقيق كامل</b>، وتسعير ديناميكي وإشعارات بريدية لسير العمل.">Repository + Unit of Work layers, ASP.NET Core Identity with <b>role-based access and a full audit trail</b>, dynamic pricing and email notifications for operational workflows.</p></div>
+            <div><div class="label i18n" data-en="Localization" data-ar="التعريب">Localization</div><p class="i18n" data-en="Arabic and English built in from the first screen — direction-aware layouts, not a translated skin." data-ar="العربية والإنجليزية مبنيتان من الشاشة الأولى — تخطيطات واعية بالاتجاه، لا قشرة مترجمة.">Arabic and English built in from the first screen — direction-aware layouts, not a translated skin.</p></div>
+          </div>
+          <div class="tags"><span>ASP.NET Core MVC</span><span>EF Core</span><span>Identity</span><span>Audit trail</span><span>AR / EN</span></div>
+        </div>
       </article>
-      <article class="srv-card reveal">
-        <span class="srv-num">/02</span>
-        <h3>Arabic RTL localization</h3>
-        <p>The Arab world is a top crypto &amp; trading market most teams ignore. I deliver <b>native Arabic copy with a fully mirrored design system</b> — not machine translation bolted on.</p>
-      </article>
-      <article class="srv-card reveal">
-        <span class="srv-num">/03</span>
-        <h3>.NET business systems</h3>
-        <p>From database schema to working screens: <b>reporting layers, POS, inventory, dashboards</b> — built on ASP.NET Core and SQL Server, the way my production clients run today.</p>
-      </article>
-    </div>
-  </div>
-</section>
 
-<section id="contact">
-  <div class="wrap reveal">
-    <span class="sec-tag">05 · Contact</span>
-    <h2>Let's build something.</h2>
-    <p class="sub">Whether it's a site concept for your protocol or a remote .NET role — my inbox is open, and I reply fast.</p>
-    <div class="contact-row">
-      <a class="btn btn-grad btn-lg" href="mailto:abdulahsager2003@gmail.com">abdulahsager2003@gmail.com</a>
-      <a class="btn btn-ghost btn-lg" href="Abdulah_Sager_CV.pdf" download>Download CV (PDF)</a>
+      <div class="foundation">
+        <div>
+          <div class="label i18n" data-en="Why the systems ship fast" data-ar="لماذا تُسلَّم الأنظمة بسرعة">Why the systems ship fast</div>
+          <h3 class="i18n" data-en="Every new system starts from a platform I already built and run in production." data-ar="كل نظام جديد يبدأ من منصة بنيتها بنفسي وتعمل في الإنتاج.">Every new system starts from a platform I already built and run in production.</h3>
+        </div>
+        <p class="i18n" data-en="An ASP.NET Core foundation with <b>Identity, role and claim policies, an employee approval gate, Arabic/English localization, audit logging, email, dashboards and a maintenance-mode switch</b> — plus repository/unit-of-work data access and transactional service layers. The modoStock system above was built on it. Clients see real, working screens in the first week, and none of that time is spent re-solving login, permissions or RTL." data-ar="أساس ASP.NET Core يتضمن <b>Identity، صلاحيات حسب الدور والمطالبات، بوابة اعتماد للموظفين، تعريباً عربياً/إنجليزياً، سجل تدقيق، بريداً إلكترونياً، لوحات متابعة، ومفتاح وضع الصيانة</b> — مع طبقة وصول للبيانات بنمط Repository/Unit of Work وخدمات معاملاتية. نظام modoStock أعلاه بُني عليه. يرى العميل شاشات حقيقية تعمل في الأسبوع الأول، ولا يُهدر وقت في إعادة حلّ تسجيل الدخول أو الصلاحيات أو الاتجاه من اليمين لليسار.">An ASP.NET Core foundation with <b>Identity, role and claim policies, an employee approval gate, Arabic/English localization, audit logging, email, dashboards and a maintenance-mode switch</b> — plus repository/unit-of-work data access and transactional service layers. The modoStock system above was built on it. Clients see real, working screens in the first week, and none of that time is spent re-solving login, permissions or RTL.</p>
+      </div>
+
+      <p class="note i18n" data-en="Also: hand-coded marketing sites and Arabic localization for Web3 teams — see the &lt;a class=&quot;link&quot; href=&quot;/xo-market-concept/&quot;&gt;XO Market&lt;/a&gt; and &lt;a class=&quot;link&quot; href=&quot;/bundle-arabic-concept/&quot;&gt;Bundle in Arabic&lt;/a&gt; concepts — and a free &lt;a class=&quot;link&quot; href=&quot;/risk/&quot;&gt;position-size calculator&lt;/a&gt; for traders." data-ar="أيضاً: مواقع تسويقية مكتوبة يدوياً وتعريب عربي لفرق Web3 — راجع مفهومَي &lt;a class=&quot;link&quot; href=&quot;/xo-market-concept/&quot;&gt;XO Market&lt;/a&gt; و&lt;a class=&quot;link&quot; href=&quot;/bundle-arabic-concept/&quot;&gt;Bundle بالعربية&lt;/a&gt; — و&lt;a class=&quot;link&quot; href=&quot;/risk/&quot;&gt;حاسبة مجانية لحجم الصفقة&lt;/a&gt; للمتداولين.">Also: hand-coded marketing sites and Arabic localization for Web3 teams — see the <a class="link" href="/xo-market-concept/">XO Market</a> and <a class="link" href="/bundle-arabic-concept/">Bundle in Arabic</a> concepts — and a free <a class="link" href="/risk/">position-size calculator</a> for traders.</p>
     </div>
-    <div class="soc">
-      <a href="https://github.com/abdulahsager2002" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.2 4.9 18.2 5.2 18.2 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.6 18.4.5 12 .5z"/></svg>GitHub</a>
-      <a href="https://www.linkedin.com/in/abdulah-sager" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3-1.9 0-2.1 1.4-2.1 2.9v5.7H9.2V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zm1.8 13.1H3.5V9h3.6v11.5z"/></svg>LinkedIn</a>
-      <a href="https://x.com/abdulahsager" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.7l-8.1 9.3L24 22.8h-7.5l-5.9-7.7-6.7 7.7H.2l8.6-9.9L0 1.2h7.7l5.3 7 6-7zm-1.3 19.4h2L6.6 3.3h-2.2l13.2 17.3z"/></svg>X</a>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="i18n" data-en="One person, the whole product." data-ar="شخص واحد، المنتج كاملاً.">One person, the whole product.</h2>
+        <p class="i18n" data-en="Most projects need a designer, a backend developer and a front-end developer who then argue about the seams. I do the three, so there are no seams." data-ar="معظم المشاريع تحتاج مصمماً ومطوّر خلفية ومطوّر واجهات ثم يختلفون على الفواصل بينهم. أنا أقوم بالثلاثة، فلا فواصل.">Most projects need a designer, a backend developer and a front-end developer who then argue about the seams. I do the three, so there are no seams.</p>
+      </div>
+      <div class="caps">
+        <div>
+          <h3 class="i18n" data-en="Build" data-ar="البناء">Build</h3>
+          <ul>
+            <li class="i18n" data-en="<b>C#, ASP.NET Core MVC, Blazor Server</b>, Web API, EF Core, ASP.NET Identity" data-ar="<b>C#، ASP.NET Core MVC، Blazor Server</b>، Web API، EF Core، ASP.NET Identity"><b>C#, ASP.NET Core MVC, Blazor Server</b>, Web API, EF Core, ASP.NET Identity</li>
+            <li class="i18n" data-en="<b>SQL Server</b> — stored procedures, triggers, transactions, Agent jobs, backup strategy, performance tuning" data-ar="<b>SQL Server</b> — إجراءات مخزّنة، محفّزات، معاملات، مهام Agent، استراتيجية نسخ احتياطي، تحسين أداء"><b>SQL Server</b> — stored procedures, triggers, transactions, Agent jobs, backup strategy, performance tuning</li>
+            <li class="i18n" data-en="PostgreSQL, MySQL, SQLite" data-ar="PostgreSQL، MySQL، SQLite">PostgreSQL, MySQL, SQLite</li>
+            <li class="i18n" data-en="Clean Architecture, SOLID, Repository / Unit of Work, dependency injection" data-ar="Clean Architecture، SOLID، Repository / Unit of Work، حقن الاعتماديات">Clean Architecture, SOLID, Repository / Unit of Work, dependency injection</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="i18n" data-en="Design &amp; front-end" data-ar="التصميم والواجهات">Design &amp; front-end</h3>
+          <ul>
+            <li class="i18n" data-en="Hand-coded <b>HTML, CSS/SCSS, JavaScript</b> — no page builders, no framework tax" data-ar="<b>HTML وCSS/SCSS وJavaScript</b> مكتوبة يدوياً — بلا أدوات بناء صفحات ولا أعباء إطارات عمل">Hand-coded <b>HTML, CSS/SCSS, JavaScript</b> — no page builders, no framework tax</li>
+            <li class="i18n" data-en="Design systems: type scales, spacing grids, component states" data-ar="أنظمة تصميم: سلالم خطوط، شبكات مسافات، حالات مكونات">Design systems: type scales, spacing grids, component states</li>
+            <li class="i18n" data-en="<b>Arabic RTL interfaces</b> — logical properties, mirrored components, bilingual typography" data-ar="<b>واجهات عربية RTL</b> — خصائص منطقية، مكونات معكوسة، طباعة ثنائية اللغة"><b>Arabic RTL interfaces</b> — logical properties, mirrored components, bilingual typography</li>
+            <li class="i18n" data-en="Razor Pages, Bootstrap, responsive layouts, accessibility basics" data-ar="Razor Pages، Bootstrap، تخطيطات متجاوبة، أساسيات إتاحة الوصول">Razor Pages, Bootstrap, responsive layouts, accessibility basics</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="i18n" data-en="Deliver" data-ar="التسليم">Deliver</h3>
+          <ul>
+            <li class="i18n" data-en="Deployment and hosting on <b>IIS and cPanel</b>; Git and GitHub" data-ar="نشر واستضافة على <b>IIS وcPanel</b>؛ Git وGitHub">Deployment and hosting on <b>IIS and cPanel</b>; Git and GitHub</li>
+            <li class="i18n" data-en="Crystal Reports, QR and barcode integration" data-ar="Crystal Reports، تكامل QR والباركود">Crystal Reports, QR and barcode integration</li>
+            <li class="i18n" data-en="Weekly deployed increments you can click, not slide decks" data-ar="إصدارات منشورة أسبوعياً يمكنك النقر عليها، لا عروض شرائح">Weekly deployed increments you can click, not slide decks</li>
+            <li class="i18n" data-en="Documentation written for the people who inherit the system" data-ar="توثيق مكتوب لمن سيرث النظام بعدك">Documentation written for the people who inherit the system</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- ARABIC -->
+  <section id="arabic">
+    <div class="wrap">
+      <div class="rtl-block">
+        <div>
+          <span class="label i18n" data-en="Right-to-left, done properly" data-ar="من اليمين إلى اليسار، كما ينبغي">Right-to-left, done properly</span>
+          <h2 class="i18n" data-en="Built for the Arabic web — not translated into it." data-ar="مبني للويب العربي — لا مترجم إليه." style="margin-top:14px">Built for the Arabic web — not translated into it.</h2>
+          <p class="i18n" data-en="Most products reach Arabic users through a machine-mirrored layout and copy nobody would say out loud. I design RTL as a first-class system: the type scale, spacing rhythm and every directional component are decided for Arabic, then kept in lockstep with English. Flip this page — nothing breaks." data-ar="معظم المنتجات تصل للمستخدم العربي بتخطيط معكوس آلياً ونصوص لا يقولها أحد بصوت عالٍ. أنا أصمّم الاتجاه العربي كنظام أصيل: سلّم الخطوط وإيقاع المسافات وكل مكوّن اتجاهي تُتّخذ قراراته للعربية أولاً، ثم تُحفظ متزامنة مع الإنجليزية. اقلب هذه الصفحة — لن ينكسر شيء.">Most products reach Arabic users through a machine-mirrored layout and copy nobody would say out loud. I design RTL as a first-class system: the type scale, spacing rhythm and every directional component are decided for Arabic, then kept in lockstep with English. Flip this page — nothing breaks.</p>
+          <div class="try"><button type="button" class="btn btn-ghost" data-flip><span class="i18n" data-en="Flip this page to Arabic" data-ar="أعد الصفحة إلى الإنجليزية">Flip this page to Arabic</span></button></div>
+        </div>
+        <div class="glyph" aria-hidden="true">عربي<small class="i18n" data-en="Native · not mirrored" data-ar="أصيل · غير معكوس">Native · not mirrored</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="label i18n" data-en="Contact" data-ar="تواصل">Contact</span>
+      <h2 class="i18n" data-en="Have a system to build or a product to launch?" data-ar="لديك نظام تريد بناءه أو منتج تريد إطلاقه؟" style="margin-top:14px">Have a system to build or a product to launch?</h2>
+      <p class="sub i18n" data-en="Tell me what it needs to do. You'll get a straight answer on scope, timeline and cost — usually within a day." data-ar="أخبرني ما الذي يجب أن يفعله. ستحصل على إجابة مباشرة عن النطاق والمدة والتكلفة — خلال يوم غالباً." style="margin-top:22px;color:var(--muted);max-width:52ch">Tell me what it needs to do. You'll get a straight answer on scope, timeline and cost — usually within a day.</p>
+      <div class="lines">
+        <div><div class="label">Email</div><a class="link" href="mailto:abdulahsager2003@gmail.com">abdulahsager2003@gmail.com</a></div>
+        <div><div class="label">LinkedIn</div><a class="link" href="https://www.linkedin.com/in/abdulah-sager" target="_blank" rel="noopener">in/abdulah-sager</a></div>
+        <div><div class="label">GitHub</div><a class="link" href="https://github.com/abdulahsager2002" target="_blank" rel="noopener">abdulahsager2002</a></div>
+        <div><div class="label">CV</div><a class="link i18n" href="Abdulah_Sager_CV.pdf" data-en="Download PDF" data-ar="تحميل PDF">Download PDF</a></div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 <b>Abdulah Sager</b> — Tripoli, Libya · working remotely (UTC+2)</span>
-    <span>Designed &amp; hand-coded by me. <b>No frameworks were harmed.</b></span>
+    <span class="i18n" data-en="© 2026 Abdulah Sager · Tripoli, Libya" data-ar="© 2026 عبدالله صقر · طرابلس، ليبيا">© 2026 Abdulah Sager · Tripoli, Libya</span>
+    <span class="i18n" data-en="Hand-coded. One file. No frameworks." data-ar="مكتوب يدوياً. ملف واحد. بلا إطارات عمل.">Hand-coded. One file. No frameworks.</span>
   </div>
 </footer>
 
 <script>
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+(function(){
+  var root=document.documentElement, body=document.body;
+  var buttons=document.querySelectorAll('.lang button');
+  var nodes=document.querySelectorAll('.i18n');
+  function apply(lang, animate){
+    var run=function(){
+      nodes.forEach(function(n){ var v=n.getAttribute('data-'+lang); if(v!==null){ n.innerHTML=v; } });
+      root.setAttribute('lang', lang);
+      root.setAttribute('dir', lang==='ar'?'rtl':'ltr');
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===lang)); });
+      document.title = lang==='ar' ? 'عبدالله صقر — مطوّر .NET متكامل' : 'Abdulah Sager — Full-Stack .NET Developer';
+      try{ localStorage.setItem('as-lang', lang); }catch(e){}
+    };
+    if(animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      body.classList.add('switching');
+      setTimeout(function(){ run(); requestAnimationFrame(function(){ body.classList.remove('switching'); }); }, 180);
+    } else { run(); }
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ apply(b.getAttribute('data-lang'), true); }); });
+  var flip=document.querySelector('[data-flip]');
+  if(flip){ flip.addEventListener('click', function(){ apply(root.getAttribute('dir')==='rtl'?'en':'ar', true); }); }
+  var saved=null; try{ saved=localStorage.getItem('as-lang'); }catch(e){}
+  if(saved==='ar'){ apply('ar', false); }
+})();
 </script>
 </body>
 </html>
