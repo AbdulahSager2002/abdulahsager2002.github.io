@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ذا سوشل بيتزاريا | The Social Pizzeria — عرض مقترح</title>
+<meta name="claude:search" content="A proposal homepage concept for a Neapolitan pizza restaurant in Ar Rabi, Riyadh, in Arabic and English. Visitors see the most-loved dishes, prices where known, opening hours and location, and tap to book a table or message on WhatsApp. Tomato-red and white design with a large drawn pizza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161212);--ink:light-dark(#1d1716,#f5eeea);--soft:light-dark(#6d625e,#bcaea8);
+--red:#c8321f;--deep:light-dark(#9e2414,#7d1b0f);--basil:#2f6b3a;--line:light-dark(#eadfd9,#3a2b28);--chip:light-dark(#fbeee9,#2a1e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.notice{background:#111;color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.notice b{color:#ffb4a6}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:800 22px/1 Rubik;text-decoration:none;color:var(--red)}
+nav{display:flex;gap:20px;margin-inline-start:auto;font-size:15px}
+nav a{text-decoration:none}nav a:hover{color:var(--red)}
+.lang{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Rubik;cursor:pointer;min-height:40px}
+.btn:focus-visible,.lang:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+@media(max-width:760px){nav{display:none}.lang{margin-inline-start:auto}}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:48px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:32px 8px}}
+.kicker{margin:0 0 10px;font-weight:500;color:#ffd9cf}
+h1{font:800 clamp(42px,6.5vw,74px)/1.02 Rubik;margin:0 0 18px}
+.lead{font-size:clamp(17px,2vw,20px);max-width:32em;margin:0 0 26px;color:#fff1ec}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
+.btn.w{background:#fff;color:var(--red)}
+.btn.o{border:2px solid #fff;color:#fff}
+.btn.r{background:var(--red);color:#fff}
+.btn.b{background:var(--basil);color:#fff}
+.pie{display:flex;justify-content:center;margin-bottom:-90px}
+.pie svg{width:min(118%,560px);height:auto}
+@media(prefers-reduced-motion:no-preference){.pie svg{animation:spin 90s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.pie{margin-bottom:-160px}}
+section{padding-block:64px}
+.first{padding-top:120px}
+h2{font:800 clamp(30px,4vw,44px)/1.1 Rubik;margin:0 0 12px}
+.sub{color:var(--soft);margin:0 0 32px;max-width:42em}
+.loved{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.loved{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv{background:var(--chip);border-radius:16px;padding:20px}
+.lv b{display:block;font-size:40px;line-height:1;color:var(--red);font-weight:800}
+.lv span{font-weight:700;display:block;margin-top:8px}
+.lv small{color:var(--soft)}
+.bar{height:8px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red)}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+@media(max-width:900px){.menu{grid-template-columns:1fr}}
+.menu h3{font-size:15px;color:var(--soft);font-weight:500;margin:0;padding-bottom:10px;border-bottom:3px solid var(--red)}
+.item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:500}
+.item em{font-style:normal;font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.book{background:var(--basil);color:#fff}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:860px){.book .wrap{grid-template-columns:1fr}}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 28px;font-size:16px}
+.place{background:#ffffff14;border-radius:16px;padding:22px}
+footer{background:#111;color:#bbb;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<div class="notice"><span class="ar"><b>عرض مقترح</b> أعدّه عبدالله صقر لمطعم ذا سوشل بيتزاريا. هذه ليست الصفحة الرسمية للمطعم.</span><span class="en"><b>Proposal</b> prepared by Abdulah Sager for The Social Pizzeria. This is not the restaurant's official website.</span></div>
+<header><div class="wrap">
+ <a class="logo" href="#top"><span class="ar">ذا سوشل بيتزاريا</span><span class="en">The Social Pizzeria</span></a>
+ <nav>
+  <a href="#loved"><span class="ar">الأكثر طلباً</span><span class="en">Most loved</span></a>
+  <a href="#menu"><span class="ar">القائمة</span><span class="en">Menu</span></a>
+  <a href="#book"><span class="ar">احجز</span><span class="en">Book</span></a>
+ </nav>
+ <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+ <div>
+  <p class="kicker"><span class="ar">حي الربيع، الرياض</span><span class="en">Ar Rabi, Riyadh</span></p>
+  <h1><span class="ar">بيتزا نابولي من فرن تقليدي</span><span class="en">Neapolitan pizza from a traditional oven</span></h1>
+  <p class="lead"><span class="ar">عجينة خفيفة، مكوّنات طازجة، ومكان يليق بسهرة مع الأصدقاء. نفتح يومياً من الواحدة ظهراً.</span><span class="en">Light dough, fresh toppings and a room made for a night out with friends. Open daily from 1 PM.</span></p>
+  <div class="cta">
+   <a class="btn w" href="https://mytable.sa/widget/reservation/?rid=377&amp;lang=en"><span class="ar">احجز طاولة</span><span class="en">Book a table</span></a>
+   <a class="btn o" href="https://wa.me/966505460225"><span class="ar">راسلنا على واتساب</span><span class="en">WhatsApp us</span></a>
+  </div>
+ </div>
+ <div class="pie" aria-hidden="true">
+  <svg viewBox="0 0 500 500">
+   <circle cx="250" cy="250" r="236" fill="#e9b66f"/>
+   <circle cx="250" cy="250" r="236" fill="none" stroke="#c98a3e" stroke-width="10" stroke-dasharray="4 18"/>
+   <circle cx="250" cy="250" r="200" fill="#d8402a"/>
+   <g fill="#fbf3e6">
+    <path d="M190 150c30-18 62 6 52 34s-52 32-66 10-6-34 14-44z"/>
+    <path d="M318 170c26-6 44 22 30 42s-46 18-50-4 0-34 20-38z"/>
+    <path d="M140 270c18-28 58-20 60 8s-28 44-50 34-20-28-10-42z"/>
+    <path d="M262 262c34-10 60 18 46 46s-58 24-66 0 0-40 20-46z"/>
+    <path d="M200 350c22-14 54 2 48 28s-46 28-58 10-8-28 10-38z"/>
+    <path d="M330 330c20-4 34 16 24 32s-36 12-38-4 0-24 14-28z"/>
+   </g>
+   <g fill="#2f6b3a">
+    <path d="M232 214c22-22 50-14 54 0-20 18-44 20-54 0z"/>
+    <path d="M168 220c10-26 36-30 46-20-8 24-30 32-46 20z"/>
+    <path d="M300 290c22-12 44 2 44 16-22 10-40 6-44-16z"/>
+    <path d="M226 318c14-20 40-18 46-4-16 16-38 18-46 4z"/>
+    <path d="M340 230c18-16 40-6 42 8-18 12-36 10-42-8z"/>
+   </g>
+   <g stroke="#9e2414" stroke-width="3" opacity=".35"><path d="M250 14v472M14 250h472M83 83l334 334M417 83 83 417"/></g>
+  </svg>
+ </div>
+</div></section>
+
+<section class="first" id="loved"><div class="wrap">
+ <h2><span class="ar">ما يطلبه ضيوفنا مرة بعد مرة</span><span class="en">What guests come back for</span></h2>
+ <p class="sub"><span class="ar">الأطباق الأكثر ذكراً في نحو 2,900 تقييم على خرائط قوقل.</span><span class="en">The dishes mentioned most across about 2,900 Google Maps reviews.</span></p>
+ <div class="loved" id="loved-list"></div>
+</div></section>
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+ <h2><span class="ar">من القائمة</span><span class="en">From the menu</span></h2>
+ <p class="sub"><span class="ar">الأسعار بالريال السعودي.</span><span class="en">Prices in Saudi riyals.</span></p>
+ <div class="menu" id="menu-list"></div>
+ <p class="note"><span class="ar">الأسعار المعروضة مأخوذة من قوائم منشورة، وتُحدَّث القائمة الكاملة من المطعم.</span><span class="en">Prices shown come from published listings; the full menu will come from the restaurant.</span></p>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+ <div>
+  <h2><span class="ar">نراك الليلة؟</span><span class="en">See you tonight?</span></h2>
+  <p style="margin:0 0 22px"><span class="ar">احجز طاولتك أونلاين، أو اطلب للتوصيل والاستلام عبر واتساب.</span><span class="en">Book your table online, or order delivery and takeaway on WhatsApp.</span></p>
+  <div class="cta"><a class="btn w" href="https://mytable.sa/widget/reservation/?rid=377&amp;lang=en" style="color:var(--basil)"><span class="ar">احجز طاولة</span><span class="en">Book a table</span></a><a class="btn o" href="https://www.instagram.com/social_pizzeria/">Instagram</a></div>
+ </div>
+ <div class="place">
+  <p style="margin:0 0 6px;font-weight:700"><span class="ar">7099 طريق الثمامة، حي الربيع، الرياض</span><span class="en">7099 Ath Thumamah Road, Ar Rabi, Riyadh</span></p>
+  <p style="margin:0 0 16px" dir="ltr">+966 50 546 0225</p>
+  <div class="hours"><span class="ar">السبت إلى الأربعاء</span><span class="en">Sat to Wed</span><span>13:00 – 01:00</span><span class="ar">الخميس والجمعة</span><span class="en">Thu and Fri</span><span>13:00 – 02:00</span></div>
+  <p style="margin:16px 0 0"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Social+Pizzeria+Ar+Rabi+Riyadh"><span class="ar">افتح في خرائط قوقل</span><span class="en">Open in Google Maps</span></a></p>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span class="ar">© ذا سوشل بيتزاريا، الرياض</span><span class="en">© The Social Pizzeria, Riyadh</span><span class="ar">عرض مقترح من عبدالله صقر · abdulahsager2002.github.io</span><span class="en">Proposal by Abdulah Sager · abdulahsager2002.github.io</span></div></footer>
+
+<script>
+{
+const loved=[[136,"بيتزا الترافل","Truffle pizza"],[41,"بطاطس بالترافل","Truffle fries"],[30,"باستا الريكوتا الوردية","Pink ricotta pasta"],[27,"بيتزا البريسكت","Brisket pizza"]];
+const menu=[
+ ["مقبلات","Starters",[["بروسكيتا","Bruschetta",38],["بوراتا طازجة مع طماطم كرزية وبيستو","Fresh burrata, cherry tomatoes, pesto",69],["بطاطس بالترافل","Truffle fries"],["خبز مسطح بزيت الزيتون","Flatbread with olive oil"]]],
+ ["بيتزا","Pizza",[["مارغريتا","Margherita"],["بيبروني","Pepperoni",61],["بريسكت","Brisket",69],["ترافل","Truffle"]]],
+ ["باستا وحلويات","Pasta and dessert",[["ريغاتوني","Rigatoni"],["فيتوتشيني ألفريدو","Fettuccine Alfredo"],["تيراميسو","Tiramisu",43],["كريم بروليه","Crème brûlée",45]]]
+];
+const max=loved[0][0];
+function draw(){
+ const ar=document.documentElement.lang=="ar",i=ar?1:2;
+ document.getElementById("loved-list").innerHTML=loved.map(d=>`<div class="lv"><b>${d[0]}</b><span>${d[i]}</span><small>${ar?"تقييماً يذكرها":"reviews mention it"}</small><div class="bar"><i style="width:${d[0]/max*100}%"></i></div></div>`).join("");
+ document.getElementById("menu-list").innerHTML=menu.map(c=>`<div><h3>${ar?c[0]:c[1]}</h3>${c[2].map(x=>`<div class="item"><b>${ar?x[0]:x[1]}</b>${x[2]?`<em>${x[2]} ${ar?"ر.س":"SAR"}</em>`:""}</div>`).join("")}</div>`).join("");
+}
+const btn=document.getElementById("lang");
+btn.addEventListener("click",()=>{const h=document.documentElement,en=h.lang=="ar";h.lang=en?"en":"ar";h.dir=en?"ltr":"rtl";btn.textContent=en?"العربية":"English";draw();});
+draw();
+}
+</script>
+</body>
+</html>

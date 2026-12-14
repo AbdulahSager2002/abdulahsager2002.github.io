@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ساسنا | Saasna — عرض مقترح</title>
+<meta name="claude:search" content="A proposal homepage concept for a Qatari heritage restaurant in Msheireb, Doha, in Arabic and English. Visitors read the story, browse signature dishes, see hours and location, and tap to reserve on WhatsApp or call. Deep maroon and sand colours with a drawn coffee-pot illustration and a woven Sadu-style band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ece1,#1c1013);--ink:light-dark(#2a1a14,#f3e7da);--soft:light-dark(#6b5446,#c9b6a6);
+--mar:#7a1531;--mar2:light-dark(#5e0f25,#4a0c1d);--sand:#e8d6bd;--saf:#d99a1e;--line:light-dark(#dccab3,#3a2328)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.notice{background:#1a1a1a;color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.notice b{color:var(--saf)}
+header{position:sticky;top:0;z-index:5;background:var(--mar);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:700 28px/1 Amiri,serif;text-decoration:none}
+.logo small{font:400 15px Marcellus,serif;opacity:.8;margin-inline-start:8px}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-size:15px}
+nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
+.lang{background:transparent;border:1px solid #ffffff80;color:#fff;border-radius:999px;padding:8px 14px;font:500 14px inherit;cursor:pointer;min-height:40px}
+.lang:focus-visible,.btn:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+@media(max-width:760px){nav{display:none}.lang{margin-inline-start:auto}}
+.hero{background:var(--mar);color:#fff;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:56px 72px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 56px}}
+.kicker{color:var(--sand);font-size:15px;margin:0 0 12px}
+h1{font:700 clamp(44px,7vw,76px)/1.05 Amiri,serif;margin:0 0 18px}
+html[lang=en] h1{font-family:Marcellus,serif;font-weight:400}
+.lead{font-size:clamp(17px,2vw,20px);max-width:34em;color:#f6e9e0;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px}
+.btn.p{background:var(--saf);color:#2a1a14}
+.btn.g{border:1.5px solid #ffffffb0;color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+.art{display:flex;justify-content:center}
+.art svg{width:min(100%,420px);height:auto}
+.sadu{height:34px;background:
+ linear-gradient(135deg,var(--mar2) 25%,transparent 25%) 0 0/34px 34px,
+ linear-gradient(225deg,var(--mar2) 25%,transparent 25%) 0 0/34px 34px,
+ linear-gradient(315deg,var(--saf) 25%,transparent 25%) 0 0/34px 34px,
+ linear-gradient(45deg,var(--saf) 25%,transparent 25%) 0 0/34px 34px,var(--sand)}
+section{padding-block:64px}
+h2{font:700 clamp(30px,4vw,42px)/1.15 Amiri,serif;margin:0 0 14px;color:var(--mar)}
+html[lang=en] h2{font-family:Marcellus,serif;font-weight:400}
+:root[data-theme=dark] h2{color:var(--sand)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:var(--sand)}}
+.sub{color:var(--soft);max-width:40em;margin:0 0 32px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.story{grid-template-columns:1fr}}
+.quote{border-inline-start:4px solid var(--saf);padding-inline-start:20px;font:400 24px/1.5 Amiri,serif}
+html[lang=en] .quote{font-family:Marcellus,serif;font-size:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.facts div{background:var(--bg);padding:18px}
+.facts b{display:block;font:700 30px/1.1 Amiri,serif;color:var(--mar)}
+:root[data-theme=dark] .facts b{color:var(--saf)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .facts b{color:var(--saf)}}
+.facts span{font-size:14px;color:var(--soft)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+@media(max-width:760px){.menu{grid-template-columns:1fr}}
+.course{margin-bottom:28px}
+.course h3{font:600 15px/1 inherit;color:var(--soft);margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--mar)}
+.dish{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.dish b{font-weight:600}
+.dish p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+.tag{flex:none;align-self:start;font-size:12px;background:var(--saf);color:#2a1a14;border-radius:999px;padding:2px 10px}
+.note{font-size:13px;color:var(--soft)}
+.spice{background:var(--sand);color:#2a1a14}
+.spice .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+@media(max-width:760px){.spice .wrap{grid-template-columns:1fr}}
+.spice h2{color:var(--mar)!important}
+.jars{display:flex;gap:10px}
+.jars i{width:54px;height:80px;border-radius:12px 12px 8px 8px;display:block;border-top:14px solid #3b2418}
+.visit{background:var(--mar);color:#fff}
+.visit h2{color:#fff!important}
+.visit .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.visit .grid{grid-template-columns:1fr}}
+.card{background:#ffffff12;border:1px solid #ffffff30;border-radius:16px;padding:22px}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--sand)}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:4px 16px;font-size:15px}
+footer{background:#14090c;color:#cbb7a8;font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:no-preference){.steam{animation:rise 3.5s ease-in-out infinite}.steam:nth-child(2){animation-delay:1.2s}}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-16px)}}
+</style>
+</head>
+<body>
+<div class="notice"><span class="ar"><b>عرض مقترح</b> أعدّه عبدالله صقر لمطعم ساسنا. هذه ليست الصفحة الرسمية للمطعم.</span><span class="en"><b>Proposal</b> prepared by Abdulah Sager for Saasna. This is not the restaurant's official website.</span></div>
+
+<header><div class="wrap">
+ <a class="logo" href="#top">ساسنا<small>Saasna</small></a>
+ <nav>
+  <a href="#story"><span class="ar">حكايتنا</span><span class="en">Our story</span></a>
+  <a href="#menu"><span class="ar">القائمة</span><span class="en">Menu</span></a>
+  <a href="#spices"><span class="ar">البهارات</span><span class="en">Spices</span></a>
+  <a href="#visit"><span class="ar">الزيارة</span><span class="en">Visit</span></a>
+ </nav>
+ <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="kicker"><span class="ar">مشيرب، الدوحة · مطبخ قطري</span><span class="en">Msheireb, Doha · Qatari kitchen</span></p>
+  <h1><span class="ar">طعم البيت القطري،<br>كما كُتب في الكتاب</span><span class="en">The taste of a Qatari home, as the book wrote it</span></h1>
+  <p class="lead"><span class="ar">نطبخ وصفات المرحومة الشيخة أحمد المير، صاحبة كتاب «فن الطبخ القطري»، لنحفظ مطبخ قطر للأجيال القادمة.</span><span class="en">We cook the recipes of the late Sheikha Ahmed Al Meer, author of The Art of Qatari Cooking, to keep Qatar's kitchen alive for the next generation.</span></p>
+  <div class="cta">
+   <a class="btn p" href="https://wa.me/97455197131"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span class="ar">احجز عبر واتساب</span><span class="en">Book on WhatsApp</span></a>
+   <a class="btn g" href="#menu"><span class="ar">تصفّح القائمة</span><span class="en">See the menu</span></a>
+  </div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 400 400">
+   <circle cx="200" cy="210" r="170" fill="#5e0f25"/>
+   <path class="steam" d="M150 92c-10-14 8-22-2-36" stroke="#e8d6bd" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path class="steam" d="M172 86c-10-14 8-22-2-36" stroke="#e8d6bd" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M118 190 C 70 175 52 128 40 104 l14-6 c14 26 34 62 72 72z" fill="#d99a1e"/>
+   <path d="M150 112h70l-6 22h-58z" fill="#d99a1e"/>
+   <ellipse cx="185" cy="104" rx="30" ry="10" fill="#e8b54a"/>
+   <path d="M172 96 L185 64 L198 96z" fill="#e8b54a"/><circle cx="185" cy="60" r="7" fill="#e8b54a"/>
+   <path d="M156 134h58c4 22 10 36 26 52H130c16-16 22-30 26-52z" fill="#c78a17"/>
+   <path d="M120 186h130c24 30 26 96-8 128H128c-34-32-32-98-8-128z" fill="#d99a1e"/>
+   <path d="M126 222h118M122 262h126" stroke="#7a1531" stroke-width="6"/>
+   <path d="M250 196c58 6 64 92 4 104" stroke="#d99a1e" stroke-width="12" fill="none" stroke-linecap="round"/>
+   <rect x="120" y="314" width="130" height="14" rx="7" fill="#c78a17"/>
+   <g fill="#3b2418"><ellipse cx="292" cy="336" rx="16" ry="10" transform="rotate(-20 292 336)"/><ellipse cx="318" cy="322" rx="16" ry="10" transform="rotate(15 318 322)"/><ellipse cx="304" cy="350" rx="16" ry="10" transform="rotate(5 304 350)"/></g>
+   <g fill="#e8d6bd"><path d="M70 330h80v8H70z"/><circle cx="84" cy="318" r="12"/><circle cx="110" cy="316" r="14"/><circle cx="136" cy="318" r="12"/></g>
+  </svg>
+ </div>
+</div></section>
+<div class="sadu" role="presentation"></div>
+
+<section id="story"><div class="wrap story">
+ <div>
+  <h2><span class="ar">حكاية ساسنا</span><span class="en">The Saasna story</span></h2>
+  <p class="sub"><span class="ar">في قلب مشيرب، نقدّم الأطباق التي تربّت عليها البيوت القطرية: من الهريس والمضروبة إلى المجبوس والصالونة، مطبوخة على مهل وبالبهارات نفسها التي نطحنها في مطبخنا.</span><span class="en">In the heart of Msheireb we serve the dishes Qatari homes grew up on, from harees and madrouba to majboos and saloona, cooked slowly with spices we grind ourselves.</span></p>
+  <div class="facts">
+   <div><b>2026</b><span class="ar">مذكور في دليل ميشلان قطر</span><span class="en">Listed in the MICHELIN Guide Qatar</span></div>
+   <div><b>4.4</b><span class="ar">من أكثر من 1,100 تقييم على قوقل</span><span class="en">from 1,100+ Google reviews</span></div>
+   <div><b>8:00</b><span class="ar">نفتح كل يوم من الصباح</span><span class="en">Open every morning</span></div>
+  </div>
+ </div>
+ <p class="quote"><span class="ar">«ابدأ بالسمبوسة أو سلطة ساسنا، ثم المجبوس، واختم بآيس كريم التمر.»<br><small class="note">من توصية مفتشي دليل ميشلان</small></span><span class="en">"Start with a samosa or the Saasna salad, then the majboos, and finish with date ice cream."<br><small class="note">As recommended by the MICHELIN Guide inspectors</small></span></p>
+</div></section>
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+ <h2><span class="ar">من قائمتنا</span><span class="en">From our menu</span></h2>
+ <p class="sub"><span class="ar">مختارات من الأطباق، وتُضاف الأسعار والصور من المطعم.</span><span class="en">A selection of dishes. Prices and photos will come from the restaurant.</span></p>
+ <div class="menu" id="menuList"></div>
+</div></section>
+
+<section class="spice" id="spices"><div class="wrap">
+ <div>
+  <h2><span class="ar">بهارات ساسنا إلى بيتك</span><span class="en">Take Saasna's spices home</span></h2>
+  <p style="margin:0"><span class="ar">نبيع خلطات البهارات التي نطبخ بها، مطحونة طازجة. اسأل عنها عند زيارتك أو اطلبها عبر واتساب.</span><span class="en">We sell the spice blends we cook with, freshly ground. Ask on your visit or order on WhatsApp.</span></p>
+ </div>
+ <div class="jars" aria-hidden="true"><i style="background:#b5531e"></i><i style="background:#d99a1e"></i><i style="background:#7a1531"></i><i style="background:#8a6a2c"></i></div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+ <h2><span class="ar">زورونا</span><span class="en">Visit us</span></h2>
+ <div class="grid">
+  <div class="card"><h3><span class="ar">العنوان</span><span class="en">Address</span></h3>
+   <p style="margin:0 0 14px"><span class="ar">شارع براحة مشيرب، سكة الميز، الدوحة</span><span class="en">Barahat Msheireb Street, Sikkat Al Maiz, Doha</span></p>
+   <a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Saasna+Msheireb+Doha"><span class="ar">افتح الخريطة</span><span class="en">Open in Maps</span></a></div>
+  <div class="card"><h3><span class="ar">ساعات العمل</span><span class="en">Hours</span></h3>
+   <div class="hours"><span class="ar">الأحد إلى الأربعاء</span><span class="en">Sun to Wed</span><span>8:00 – 22:30</span><span class="ar">الخميس إلى السبت</span><span class="en">Thu to Sat</span><span>8:00 – 23:00</span></div></div>
+  <div class="card"><h3><span class="ar">الحجز والتواصل</span><span class="en">Bookings</span></h3>
+   <p style="margin:0 0 14px" dir="ltr">+974 5519 7131</p>
+   <div class="cta"><a class="btn p" href="https://wa.me/97455197131"><span class="ar">واتساب</span><span class="en">WhatsApp</span></a><a class="btn g" href="https://www.instagram.com/saasnaqatar/">Instagram</a></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="ar">© ساسنا، الدوحة</span><span class="en">© Saasna, Doha</span><span class="ar">عرض مقترح من عبدالله صقر · abdulahsager2002.github.io</span><span class="en">Proposal by Abdulah Sager · abdulahsager2002.github.io</span></div></footer>
+
+<script>
+{
+const menu=[
+ {ar:"المقبلات",en:"To start",items:[
+  ["سمبوسة","Samosa","رقائق مقرمشة بحشوة متبّلة","Crisp pastry with a spiced filling",1],
+  ["سلطة ساسنا","Saasna salad","سلطة البيت","The house salad",1],
+  ["بلاليط","Balaleet","شعيرية حلوة بالزعفران مع البيض","Sweet saffron vermicelli with egg"],
+  ["جباتي","Chapati","بالجبن والعسل، أو الخيمة، أو البطاطس","Cheese and honey, kheema, or potato"]]},
+ {ar:"الأطباق الرئيسية",en:"Mains",items:[
+  ["مجبوس","Majboos","أرز متبّل باللحم أو الدجاج","Spiced rice with meat or chicken",1],
+  ["صالونة","Saloona","مرق الخضار واللحم بالطريقة القطرية","Qatari stew of vegetables and meat"],
+  ["مضروبة دجاج","Chicken madrouba","أرز ودجاج مطبوخان حتى القوام الناعم","Rice and chicken cooked to a smooth porridge"],
+  ["هريس","Harees","قمح ولحم على نار هادئة","Wheat and meat cooked low and slow"]]},
+ {ar:"الحلو",en:"Sweets",items:[
+  ["عصيدة","Aseeda","حلوى الطحين والسمن والسكر","Flour, ghee and sugar pudding"],
+  ["خبيص","Khabees","حلوى محمّصة بالهيل والزعفران","Toasted sweet with cardamom and saffron"],
+  ["آيس كريم التمر","Date ice cream","الختام الذي يوصي به ميشلان","The finish MICHELIN recommends",1]]}
+];
+const L=()=>document.documentElement.lang;
+const tag={ar:"موصى به",en:"Recommended"};
+function draw(){
+ const l=L(),i=l=="ar"?0:1;
+ document.getElementById("menuList").innerHTML=menu.map(c=>`<div class="course"><h3>${c[l]}</h3>${c.items.map(d=>`<div class="dish"><div><b>${d[i]}</b><p>${d[i+2]}</p></div>${d[4]?`<span class="tag">${tag[l]}</span>`:""}</div>`).join("")}</div>`).join("");
+}
+const btn=document.getElementById("lang");
+btn.addEventListener("click",()=>{
+ const en=L()=="ar";const h=document.documentElement;
+ h.lang=en?"en":"ar";h.dir=en?"ltr":"rtl";btn.textContent=en?"العربية":"English";draw();
+});
+draw();
+}
+</script>
+</body>
+</html>
