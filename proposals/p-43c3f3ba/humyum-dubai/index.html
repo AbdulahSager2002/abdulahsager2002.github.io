@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>هم يم | HumYum — عرض مقترح</title>
+<meta name="claude:search" content="A bilingual Arabic and English proposal homepage for a small Emirati cafe on Jumeirah Street in Umm Suqeim, Dubai, open around the clock. It shows karak, luqaimat, regag and paratha favourites, the carrom boards guests play while they wait, opening hours and directions, with buttons to call or message on Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4e6,#17120c);--ink:light-dark(#2a1d10,#f5ead6);--soft:light-dark(#6e5a44,#c2ad90);
+--saf:#e08a12;--tea:#9a4a12;--teal:#0f5c5a;--card:light-dark(#fffaf0,#221a11);--line:light-dark(#ead9bb,#3a2d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.notice{background:#111;color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff}
+header .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font:400 30px/1 Lalezar,"Readex Pro";text-decoration:none;letter-spacing:.5px}
+.logo small{font:500 13px "Readex Pro";opacity:.8;margin-inline-start:6px}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-weight:500}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.lang{margin-inline-start:auto;background:transparent;color:#fff;border:1px solid #ffffff88;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+@media(min-width:801px){.lang{margin-inline-start:0}}
+@media(max-width:800px){nav{display:none}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding-block:56px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:36px}}
+.tag{display:inline-block;background:var(--saf);color:#2a1606;border-radius:999px;padding:4px 14px;font-weight:600;font-size:14px;margin-bottom:14px}
+h1{font:400 clamp(44px,7.5vw,88px)/1.05 Lalezar,"Readex Pro";margin:0 0 16px;color:var(--tea)}
+html[lang=en] h1{line-height:1}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:32em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--teal);color:#fff}
+.btn.s{border:2px solid var(--teal);color:var(--teal)}
+:root[data-theme=dark] .btn.s{color:#7fd0cc;border-color:#7fd0cc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.s{color:#7fd0cc;border-color:#7fd0cc}}
+.btn:focus-visible,.lang:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.art svg{width:100%;max-width:440px;height:auto;display:block;margin-inline:auto}
+.steam path{animation:rise 3.2s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.7}100%{transform:translateY(-18px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.5}}
+.band{background:var(--saf);color:#2a1606}
+.band .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:26px}
+@media(max-width:760px){.band .wrap{grid-template-columns:1fr}}
+.band b{display:block;font:400 34px/1.1 Lalezar,"Readex Pro"}
+section{padding-block:64px}
+h2{font:400 clamp(34px,5vw,52px)/1.1 Lalezar,"Readex Pro";margin:0 0 8px;color:var(--teal)}
+:root[data-theme=dark] h2{color:#7fd0cc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#7fd0cc}}
+.sub{color:var(--soft);margin:0 0 30px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.dish h3{margin:0 0 6px;font-size:20px}
+.dish p{margin:0;color:var(--soft);font-size:15px}
+.dish .k{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--tea)}
+.carrom{background:var(--card);border-block:1px solid var(--line)}
+.carrom .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+@media(max-width:860px){.carrom .wrap{grid-template-columns:1fr}}
+.carrom svg{width:100%;max-width:300px;display:block;margin-inline:auto}
+.carrom p{font-size:19px;margin:0}
+.visit .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.box h3{margin:0 0 6px;color:var(--tea)}
+.box p{margin:0 0 14px}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+footer{background:var(--teal);color:#d6ecea;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<div class="notice"><span class="ar">عرض مقترح أعدّه عبدالله صقر لمقهى هم يم. هذه ليست الصفحة الرسمية للمقهى.</span><span class="en">Proposal prepared by Abdulah Sager for HumYum. This is not the cafe's official website.</span></div>
+<header><div class="wrap">
+ <a class="logo" href="#top">HumYum<small class="ar">هم يم</small></a>
+ <nav><a href="#menu"><span class="ar">المفضّلات</span><span class="en">Favourites</span></a><a href="#carrom"><span class="ar">الكيرم</span><span class="en">Carrom</span></a><a href="#visit"><span class="ar">زورونا</span><span class="en">Visit</span></a></nav>
+ <button class="lang" id="lang" type="button">English</button>
+</div></header>
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+ <div>
+  <span class="tag"><span class="ar">مفتوح 24 ساعة · أم سقيم</span><span class="en">Open 24 hours · Umm Suqeim</span></span>
+  <h1><span class="ar">كرك، لقيمات وريقاق على شارع جميرا</span><span class="en">Karak, luqaimat and regag on Jumeirah Street</span></h1>
+  <p class="lead"><span class="ar">مقهى إماراتي صغير تجلس فيه على لوحة كيرم، وتطلب خمير بالجبن أو براتا بشيبس عمان، ويصلك الكرك بالزعفران في أي ساعة من الليل أو النهار.</span><span class="en">A small Emirati cafe where the tables are carrom boards, the khameer comes stuffed with cheese, and the saffron karak is ready at any hour of the day or night.</span></p>
+  <div class="cta">
+   <a class="btn p" href="tel:+97143883332"><span class="ar">اتصل واطلب</span><span class="en">Call to order</span></a>
+   <a class="btn s" href="https://instagram.com/humyum"><span class="ar">تابعنا على إنستغرام</span><span class="en">Follow on Instagram</span></a>
+  </div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 400 360">
+   <ellipse cx="200" cy="318" rx="160" ry="22" fill="#e08a12" opacity=".18"/>
+   <g class="steam" fill="none" stroke="#9a4a12" stroke-width="5" stroke-linecap="round">
+    <path d="M160 92c-12-16 12-24 0-42"/><path d="M200 86c-12-16 12-24 0-42"/><path d="M240 92c-12-16 12-24 0-42"/>
+   </g>
+   <path d="M108 118h184l-14 150c-2 22-20 38-42 38h-72c-22 0-40-16-42-38z" fill="#fffaf0" stroke="#9a4a12" stroke-width="6"/>
+   <path d="M118 150h164l-11 116c-2 16-15 28-31 28h-80c-16 0-29-12-31-28z" fill="#c8742a"/>
+   <path d="M118 150h164l-2 20H120z" fill="#e9b25c"/>
+   <path d="M292 160c40 0 44 70 0 70" fill="none" stroke="#9a4a12" stroke-width="10" stroke-linecap="round"/>
+   <g fill="#0f5c5a"><circle cx="68" cy="292" r="16"/><circle cx="332" cy="296" r="12"/><circle cx="96" cy="320" r="10"/></g>
+   <g fill="#e08a12"><path d="M56 248c8-14 26-14 30 2-6 12-24 12-30-2z"/><path d="M318 252c8-12 24-12 28 2-6 12-22 12-28-2z"/></g>
+  </svg>
+ </div>
+</div></section>
+
+<div class="band"><div class="wrap">
+ <div><b>76</b><span class="ar">مراجعة على Google تذكر الكرك</span><span class="en">Google reviews that mention the karak</span></div>
+ <div><b>35</b><span class="ar">مراجعة تذكر اللقيمات</span><span class="en">reviews that mention the luqaimat</span></div>
+ <div><b>24/7</b><span class="ar">مفتوح كل يوم، ليلاً ونهاراً</span><span class="en">open every day, day and night</span></div>
+</div></div>
+
+<section id="menu"><div class="wrap">
+ <h2><span class="ar">ما يعود الضيوف من أجله</span><span class="en">What guests come back for</span></h2>
+ <p class="sub"><span class="ar">أطباق إماراتية بسيطة على طريقة البيت، للفطور أو لسهرة متأخرة.</span><span class="en">Simple Emirati favourites, made for breakfast or a late night.</span></p>
+ <div class="grid" id="dishes"></div>
+ <p class="note"><span class="ar">القائمة والأسعار والصور الكاملة يضيفها المقهى.</span><span class="en">The full menu, prices and photos would come from the cafe.</span></p>
+</div></section>
+
+<section class="carrom" id="carrom"><div class="wrap">
+ <svg viewBox="0 0 240 240" aria-hidden="true">
+  <rect x="10" y="10" width="220" height="220" rx="14" fill="#9a4a12"/>
+  <rect x="28" y="28" width="184" height="184" rx="6" fill="#f3d9a6"/>
+  <g fill="#2a1d10"><circle cx="40" cy="40" r="10"/><circle cx="200" cy="40" r="10"/><circle cx="40" cy="200" r="10"/><circle cx="200" cy="200" r="10"/></g>
+  <circle cx="120" cy="120" r="34" fill="none" stroke="#9a4a12" stroke-width="2"/>
+  <g fill="#0f5c5a"><circle cx="120" cy="104" r="8"/><circle cx="106" cy="128" r="8"/></g>
+  <g fill="#fffaf0" stroke="#9a4a12" stroke-width="2"><circle cx="134" cy="128" r="8"/><circle cx="120" cy="140" r="8"/></g>
+  <circle cx="120" cy="120" r="8" fill="#d4291c"/>
+ </svg>
+ <div>
+  <h2><span class="ar">الطاولة لوحة كيرم</span><span class="en">Your table is a carrom board</span></h2>
+  <p><span class="ar">في هم يم تتحول الطاولات إلى ألواح كيرم، فتلعب جولة مع أصحابك حتى يصل طلبك. مكان هادئ صغير على شارع جميرا يناسب جلسة طويلة مع كوب كرك ثانٍ.</span><span class="en">At HumYum the tables double as carrom boards, so you can play a round with friends while your order is on its way. A small, calm spot on Jumeirah Street that suits a long sit and a second cup of karak.</span></p>
+ </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+ <div class="box"><h3><span class="ar">العنوان</span><span class="en">Find us</span></h3><p><span class="ar">712 شارع جميرا، أم سقيم 2، دبي</span><span class="en">712 Jumeira St, Umm Suqeim 2, Dubai</span></p><a class="btn p" href="https://www.google.com/maps/search/?api=1&amp;query=HumYum+712+Jumeira+St+Umm+Suqeim+Dubai"><span class="ar">الاتجاهات</span><span class="en">Directions</span></a></div>
+ <div class="box"><h3><span class="ar">المواعيد</span><span class="en">Hours</span></h3><p><span class="ar">مفتوح 24 ساعة، كل أيام الأسبوع.</span><span class="en">Open 24 hours, every day of the week.</span></p></div>
+ <div class="box"><h3><span class="ar">اطلب أو تواصل</span><span class="en">Order or say hi</span></h3><p dir="ltr" style="text-align:start">+971 4 388 3332</p><a class="btn p" href="tel:+97143883332"><span class="ar">اتصل الآن</span><span class="en">Call now</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© HumYum · هم يم, Dubai</span><span><span class="ar">عرض مقترح من عبدالله صقر</span><span class="en">Proposal by Abdulah Sager</span> · abdulahsager2002.github.io</span></div></footer>
+<script>
+{
+const d=[
+ ["كرك بالزعفران","Saffron karak","شاي حليب بالهيل والزعفران، الأكثر ذكراً في مراجعات الضيوف.","Milk tea with cardamom and saffron, the most mentioned item in guest reviews.","76 مراجعة","76 reviews"],
+ ["لقيمات","Luqaimat","كرات عجين مقرمشة بدبس التمر، رفيقة الكرك الدائمة.","Crisp dumplings with date syrup, karak's usual companion.","35 مراجعة","35 reviews"],
+ ["براتا بشيبس عمان والجبن","Chips Oman cheese paratha","براتا محشوة بشيبس عمان ومغطاة بالجبن، طبق صار علامة المكان.","Paratha stuffed with Chips Oman and topped with cheese, a house signature.","28 مراجعة للبراتا","28 paratha reviews"],
+ ["خمير","Khameer","خبز إماراتي طري بحشوات: جبن، نوتيلا، دجاج أو عسل.","Soft Emirati bread with cheese, Nutella, chicken or honey.","",""],
+ ["ريقاق بالجبن والبيض","Cheese and egg regag","خبز رقيق مقرمش على الصاج، فطور إماراتي سريع.","Thin, crisp griddle bread, a quick Emirati breakfast.","",""],
+ ["كنافة لوتس","Lotus kunafa","حلى دافئ يجمع الكنافة وكريمة اللوتس.","Warm kunafa layered with Lotus spread.","",""]
+];
+const lang=()=>document.documentElement.lang;
+function render(){const ar=lang()==="ar";document.getElementById("dishes").innerHTML=d.map(x=>`<div class="dish"><h3>${ar?x[0]:x[1]}</h3><p>${ar?x[2]:x[3]}</p>${x[4]?`<span class="k">${ar?x[4]:x[5]}</span>`:""}</div>`).join("");}
+const b=document.getElementById("lang");
+b.addEventListener("click",()=>{const h=document.documentElement;const toEn=h.lang==="ar";h.lang=toEn?"en":"ar";h.dir=toEn?"ltr":"rtl";b.textContent=toEn?"العربية":"English";render();});
+render();
+}
+</script>
+</body>
+</html>
