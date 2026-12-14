@@ -5,147 +5,224 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Shawarma Frenzy — proposal homepage</title>
-<meta name="claude:search" content="A proposal homepage concept for a family-run shawarma counter on Pape Avenue in East York, Toronto. Visitors see the platters, salads and sides with prices, the dishes customers rate highest, the address and hours, and tap to order online or call. Turmeric-yellow and charcoal design with a drawn shawarma spit.">
+<meta name="claude:search" content="A proposal homepage concept for Shawarma Frenzy, a women-owned shawarma counter at 1011 Pape Ave in East York, Toronto. Real photos of the storefront sign with its flaming shawarma mascot, the platters, shawarma fries and catering trays; the menu with delivery-app prices, guest favourites from Google reviews, address, hours and buttons to call or order online. Cream, fire-orange and black design taken from the shop's own sign.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#141210);--ink:light-dark(#1b1a17,#f6f0e4);--soft:light-dark(#625c52,#b9b0a2);
---y:#f3b41b;--ch:#1d1b18;--red:#d4291c;--line:light-dark(#ecdfc6,#332d25);--card:light-dark(#ffffff,#1e1a16)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+:root{
+ color-scheme:light dark;
+ --cream:light-dark(#f8efdb,#15110d);
+ --cream2:light-dark(#f1e3c2,#1e1813);
+ --card:light-dark(#fffaf0,#211b15);
+ --ink:light-dark(#1b1410,#f6eee0);
+ --muted:light-dark(#6a5a4a,#b8a994);
+ --fire:#e4502a;
+ --flame:#f39237;
+ --ember:#c23a1a;
+ --black:#171513;
+ --arch:#efe3c2;
+ --line:light-dark(#e6d5b2,#3a2f24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 "Barlow",system-ui,sans-serif}
+img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-.notice{background:var(--ch);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
-.notice b{color:var(--y)}
-header{position:sticky;top:0;z-index:5;background:var(--y);color:var(--ch)}
-header .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{font:800 28px/1 "Barlow Condensed";text-decoration:none;letter-spacing:.5px}
-.logo i{font-style:normal;color:var(--red)}
-nav{display:flex;gap:20px;margin-inline-start:auto;font-weight:600}
-nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-.hd-call{margin-inline-start:auto;font-weight:600;text-decoration:none}
-@media(min-width:761px){.hd-call{margin-inline-start:0}}
-@media(max-width:760px){nav{display:none}}
-.hero{background:var(--y);color:var(--ch)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:end;padding-top:40px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
-.kicker{font-weight:600;margin:0 0 6px}
-h1{font:800 clamp(52px,9vw,112px)/.92 "Barlow Condensed";margin:0 0 18px;text-transform:none}
-.lead{font-size:clamp(18px,2vw,21px);max-width:30em;margin:0 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:48px}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:17px}
-.btn.d{background:var(--ch);color:#fff}
-.btn.l{border:2px solid var(--ch)}
-.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.spit{display:flex;justify-content:center}
-.spit svg{width:min(100%,380px);height:auto;display:block}
-.strip{background:var(--ch);color:#fff}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:28px}
-@media(max-width:760px){.strip .wrap{grid-template-columns:1fr}}
-.strip b{display:block;font:800 44px/1 "Barlow Condensed";color:var(--y)}
-.strip span{color:#d8d2c6}
-section{padding-block:64px}
-h2{font:800 clamp(38px,5vw,56px)/1 "Barlow Condensed";margin:0 0 10px}
-.sub{color:var(--soft);margin:0 0 30px;max-width:40em}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-@media(max-width:860px){.menu{grid-template-columns:1fr}}
-.menu h3{font:800 26px/1 "Barlow Condensed";margin:26px 0 4px;color:var(--red)}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.it b{font-weight:600}
-.it em{font-style:normal;font-weight:600}
-.it p{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}
-.it .top{display:inline-block;margin-inline-start:8px;background:var(--y);color:var(--ch);font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;vertical-align:2px}
-.note{font-size:13px;color:var(--soft);margin-top:18px}
-.fam{background:var(--card);border-block:1px solid var(--line)}
-.fam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:860px){.fam .wrap{grid-template-columns:1fr}}
-.fam p{font-size:19px;margin:0}
-.visit .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media(max-width:860px){.visit .wrap{grid-template-columns:1fr}}
-.box{border:2px solid var(--ch);border-radius:18px;padding:22px;background:var(--card)}
-:root[data-theme=dark] .box{border-color:#4a4237}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .box{border-color:#4a4237}}
-.box h3{margin:0 0 8px;font:800 24px "Barlow Condensed"}
-.box p{margin:0 0 14px}
-footer{background:var(--ch);color:#bdb5a6;font-size:14px;padding:26px 0}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bang{font-family:"Bangers",system-ui,sans-serif;font-weight:400;letter-spacing:.04em;color:var(--fire);-webkit-text-stroke:1.5px #4a1c10;paint-order:stroke fill}
+
+.notice{background:var(--black);color:#f8efdb;font-size:14px;text-align:center;padding:9px 16px;border-bottom:3px solid var(--flame)}
+.notice b{color:var(--flame)}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--black) 95%,transparent);backdrop-filter:blur(8px);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font-size:30px;text-decoration:none;line-height:1}
+.logo .bang{-webkit-text-stroke:1px #4a1c10}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-weight:600;font-size:15px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--flame)}
+.hd-call{background:var(--fire);color:#fff;border-radius:99px;padding:7px 16px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
+@media (max-width:720px){nav{display:none}.hd-call{margin-inline-start:auto}.logo{font-size:24px}}
+
+.hero{position:relative;overflow:hidden;background:var(--black);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:56px;padding-bottom:96px;position:relative;z-index:1}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:90px;opacity:.9;background:
+ radial-gradient(40px 60px at 5% 100%,var(--flame) 60%,transparent 62%),
+ radial-gradient(34px 70px at 15% 100%,var(--fire) 60%,transparent 62%),
+ radial-gradient(44px 54px at 26% 100%,var(--flame) 60%,transparent 62%),
+ radial-gradient(36px 76px at 37% 100%,var(--fire) 60%,transparent 62%),
+ radial-gradient(42px 58px at 48% 100%,var(--flame) 60%,transparent 62%),
+ radial-gradient(34px 72px at 59% 100%,var(--fire) 60%,transparent 62%),
+ radial-gradient(44px 56px at 70% 100%,var(--flame) 60%,transparent 62%),
+ radial-gradient(36px 74px at 81% 100%,var(--fire) 60%,transparent 62%),
+ radial-gradient(42px 60px at 92% 100%,var(--flame) 60%,transparent 62%)}
+.kicker{display:inline-block;background:var(--arch);color:var(--black);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin:0 0 14px}
+.hero h1{margin:0;font-size:clamp(54px,10vw,112px);line-height:.92}
+.hero h1 span{display:block}
+.lead{font-size:19px;max-width:520px;margin:18px 0 26px;color:#efe6d6}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;border-radius:99px;padding:12px 22px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.f{background:var(--fire);color:#fff}
+.btn.c{background:var(--arch);color:var(--black)}
+.shop{position:relative}
+.shop img{border-radius:22px;border:6px solid var(--arch);box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(1.5deg)}
+.shop span{position:absolute;inset-inline-start:-10px;bottom:-14px;background:var(--fire);color:#fff;font-weight:700;padding:6px 14px;border-radius:10px;transform:rotate(-3deg);font-size:15px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.strip{background:var(--fire);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:22px 16px;border-inline-start:2px dashed rgba(255,255,255,.35)}
+.strip div:first-child{border:0}
+.strip b{display:block;font-family:"Bangers",sans-serif;font-weight:400;font-size:38px;letter-spacing:.04em;line-height:1.1}
+.strip span{font-size:14px}
+@media (max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border:0}}
+
+section{padding:76px 0}
+h2{font-size:clamp(40px,6vw,64px);line-height:1;margin:0 0 12px}
+.sub{color:var(--muted);max-width:640px;margin:0 0 30px}
+
+.plates{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.plates figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:#000}
+.plates figure:first-child{grid-row:span 2}
+.plates img{width:100%;height:100%;object-fit:cover}
+.plates figcaption{position:absolute;inset-inline:0;bottom:0;padding:34px 16px 14px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+@media (max-width:760px){.plates{grid-template-columns:1fr}.plates figure:first-child{grid-row:auto}}
+
+.loved{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.lv{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.lv b{font-family:"Bangers",sans-serif;font-weight:400;font-size:44px;line-height:1;color:var(--fire)}
+.lv span{display:block;font-weight:700}
+.lv small{color:var(--muted)}
+@media (max-width:760px){.loved{grid-template-columns:1fr 1fr}}
+
+.menu-sec{background:var(--cream2)}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.menu>div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px}
+.menu h3{font-family:"Bangers",sans-serif;font-weight:400;letter-spacing:.05em;font-size:30px;margin:0 0 6px;color:var(--ember)}
+@media (prefers-color-scheme:dark){.menu h3{color:var(--flame)}}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border:0}
+.it em{font-style:normal;font-weight:700;color:var(--fire)}
+.it p{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px}
+.top{display:inline-block;margin-inline-start:8px;background:var(--flame);color:#1b1410;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;vertical-align:2px}
+.note{color:var(--muted);font-size:14px;margin-top:16px}
+@media (max-width:760px){.menu{grid-template-columns:1fr}}
+
+.cater .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cater img{border-radius:22px}
+@media (max-width:860px){.cater .wrap{grid-template-columns:1fr}}
+
+.fam{background:var(--black);color:#f6eee0}
+.fam .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.fam img{border-radius:18px;border:5px solid var(--arch)}
+.fam blockquote{margin:22px 0 0;padding:16px 20px;border-inline-start:5px solid var(--flame);background:rgba(255,255,255,.05);border-radius:0 14px 14px 0;font-size:16px}
+.fam blockquote cite{display:block;font-style:normal;color:var(--flame);font-size:14px;margin-top:8px}
+@media (max-width:860px){.fam .wrap{grid-template-columns:1fr}}
+
+.visit .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px}
+.box h3{font-family:"Bangers",sans-serif;font-weight:400;letter-spacing:.05em;font-size:30px;margin:0 0 6px;color:var(--fire)}
+.box p{margin:0 0 16px}
+@media (max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+
+.credit{font-size:13px;color:var(--muted);padding:22px 0 30px}
+footer{background:var(--black);color:#bfb3a2;font-size:14px;padding:22px 0;border-top:4px solid var(--fire)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
 </head>
 <body>
 <div class="notice"><b>Proposal</b> prepared by Abdulah Sager for Shawarma Frenzy. This is not the restaurant's official website.</div>
+
 <header><div class="wrap">
- <a class="logo" href="#top">SHAWARMA <i>FRENZY</i></a>
- <nav><a href="#menu">Menu</a><a href="#family">Our kitchen</a><a href="#visit">Visit</a></nav>
+ <a class="logo" href="#top"><span class="bang">SHAWARMA FRENZY</span></a>
+ <nav><a href="#food">Food</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#visit">Visit</a></nav>
  <a class="hd-call" href="tel:+14166965565">416-696-5565</a>
 </div></header>
 
 <main id="top">
 <section class="hero" style="padding:0"><div class="wrap">
  <div>
-  <p class="kicker">Pape Village, East York</p>
-  <h1>Shawarma the way our family makes it</h1>
-  <p class="lead">Slow-roasted chicken shawarma, crisp falafel made to order and a lentil soup our regulars swear by. Eat in, take away or order online.</p>
+  <p class="kicker">1011 Pape Ave · East York</p>
+  <h1 class="bang"><span>Shawarma</span><span>Frenzy</span></h1>
+  <p class="lead">Chicken shawarma, falafel and hummus plates from a women-owned counter on Pape Avenue. Eat in, take away or order online.</p>
   <div class="cta">
-   <a class="btn d" href="https://www.ubereats.com/en-CA/toronto/food-delivery/shawarma-frenzy/-VCnfKbMTmarU_MbOAg5nw/">Order online</a>
-   <a class="btn l" href="#menu">See the menu</a>
+   <a class="btn f" href="https://www.ubereats.com/en-CA/toronto/food-delivery/shawarma-frenzy/-VCnfKbMTmarU_MbOAg5nw/">Order online</a>
+   <a class="btn c" href="tel:+14166965565">Call 416-696-5565</a>
   </div>
  </div>
- <div class="spit" aria-hidden="true">
-  <svg viewBox="0 0 360 420">
-   <rect x="174" y="10" width="12" height="400" rx="6" fill="#1d1b18"/>
-   <circle cx="180" cy="16" r="14" fill="#1d1b18"/>
-   <g id="cone">
-    <path d="M108 70h144l-10 40H118z" fill="#8a4a1c"/>
-    <path d="M118 110h124l-10 44H128z" fill="#a85c24"/>
-    <path d="M128 154h104l-9 44h-86z" fill="#8a4a1c"/>
-    <path d="M137 198h86l-8 44h-70z" fill="#b8682a"/>
-    <path d="M145 242h70l-7 44h-56z" fill="#8a4a1c"/>
-    <path d="M152 286h56l-8 40h-40z" fill="#a85c24"/>
-   </g>
-   <g stroke="#e3a03b" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M124 92l18-6M200 96l24-8M140 134l20-8M206 176l18-6M150 220l18-6M196 262l14-6M164 304l12-4"/></g>
-   <rect x="96" y="356" width="168" height="16" rx="8" fill="#1d1b18"/>
-   <path d="M120 356c8-20 22-26 22-40 12 14 6 26 14 40z" fill="#d4291c"/>
-   <path d="M168 356c8-22 26-30 22-46 16 16 8 30 16 46z" fill="#d4291c"/>
-   <path d="M218 356c6-16 18-22 18-34 10 12 6 22 12 34z" fill="#d4291c"/>
-  </svg>
+ <div class="shop">
+  <img src="img/storefront.jpg" alt="The Shawarma Frenzy storefront at 1011 Pape Ave: a cream arch, a black facade and the fiery sign with its shawarma mascot" width="1396" height="860">
+  <span>Look for the flames</span>
  </div>
 </div></section>
 
 <div class="strip"><div class="wrap">
  <div><b>4.6 ★</b><span>from about 590 Google reviews</span></div>
- <div><b>93%</b><span>of 1,300+ Uber Eats ratings like the Shawarma Platter</span></div>
- <div><b>96%</b><span>like the lentil soup and the falafel side</span></div>
+ <div><b>86</b><span>reviews mention the shawarma</span></div>
+ <div><b>29</b><span>single out the chicken shawarma</span></div>
+ <div><b>11 AM</b><span>doors open</span></div>
 </div></div>
 
-<section id="menu"><div class="wrap">
- <h2>The menu</h2>
- <p class="sub">Every platter comes with yellow rice, fresh salad and our sauces: tahini, garlic, hummus or hot sauce.</p>
+<section id="food"><div class="wrap">
+ <h2 class="bang">Off the spit</h2>
+ <p class="sub">Crispy chicken shawarma on yellow rice, on hummus or over fries, with pink pickled turnips, peppers and garlic sauce on the side.</p>
+ <div class="plates">
+  <figure><img src="img/chicken-plate.jpg" alt="A chicken shawarma plate on yellow rice with salad, pickled turnips, a pepper and garlic sauce" width="1217" height="987" loading="lazy"><figcaption>Shawarma platter</figcaption></figure>
+  <figure><img src="img/hummus-shawarma-box.jpg" alt="Chicken shawarma on hummus with sumac onions, pickled turnips, pickles and yellow peppers in a takeaway box" width="1565" height="650" loading="lazy"><figcaption>Shawarma hummus platter</figcaption></figure>
+  <figure><img src="img/shawarma-fries.jpg" alt="Takeaway boxes of fries piled with chicken shawarma" width="764" height="950" loading="lazy"><figcaption>Shawarma poutine</figcaption></figure>
+ </div>
+ <div class="loved">
+  <div class="lv"><b>86</b><span>Shawarma</span><small>Google reviews mention it</small></div>
+  <div class="lv"><b>29</b><span>Chicken shawarma</span><small>Google reviews mention it</small></div>
+  <div class="lv"><b>10</b><span>Lentil soup</span><small>Google reviews mention it</small></div>
+  <div class="lv"><b>6</b><span>Tahini</span><small>Google reviews mention it</small></div>
+ </div>
+</div></section>
+
+<section class="menu-sec" id="menu"><div class="wrap">
+ <h2 class="bang">The menu</h2>
+ <p class="sub">Platters come with yellow rice, fresh salad and your choice of sauce: tahini, garlic, hummus or hot sauce.</p>
  <div class="menu" id="m"></div>
- <p class="note">Prices shown are the delivery-app prices listed on Uber Eats; in-store prices and daily combos would be added by the restaurant.</p>
+ <p class="note">Prices shown are the delivery-app prices listed on Uber Eats, and the "liked" scores are Uber Eats ratings. In-store prices and the daily combos would be added by the restaurant.</p>
+</div></section>
+
+<section class="cater" id="catering"><div class="wrap">
+ <img src="img/catering-trays.jpg" alt="Foil trays of chicken shawarma on yellow rice and a tray of falafel, with pickled turnips, pickles, garlic sauce and coleslaw" width="1550" height="775" loading="lazy">
+ <div>
+  <h2 class="bang">Feeding a crowd?</h2>
+  <p>Shawarma on rice and falafel come by the tray, with the pickles, salad and sauces in their own boxes. Call the shop to plan an office lunch or a family party.</p>
+  <a class="btn f" href="tel:+14166965565">Call 416-696-5565</a>
+ </div>
 </div></section>
 
 <section class="fam" id="family"><div class="wrap">
- <h2>A mother and daughter behind the counter</h2>
- <p>Shawarma Frenzy is a women-owned kitchen on Pape Avenue. Customers keep writing about the food and about the warm welcome from the family who run it. Come hungry and say hello.</p>
+ <img src="img/logo-sign.jpg" alt="The Shawarma Frenzy sign: orange letters on cream with flames along the bottom and a cartoon shawarma spit with eyes" width="1565" height="552" loading="lazy">
+ <div>
+  <h2 class="bang">A mother and daughter behind the counter</h2>
+  <p>Shawarma Frenzy is women-owned and run by a mother and daughter. Guests write about the food, and just as often about the welcome.</p>
+  <blockquote>Thank you so much, Ritesh! We're thrilled you loved the food and felt the warmth of our mother-daughter team.<cite>The owners, replying to a Google review</cite></blockquote>
+ </div>
 </div></section>
 
 <section class="visit" id="visit"><div class="wrap">
- <div class="box"><h3>Find us</h3><p>1011 Pape Ave, East York, ON M4K 3V8</p><a class="btn d" href="https://www.google.com/maps/search/?api=1&amp;query=Shawarma+Frenzy+1011+Pape+Ave+Toronto">Directions</a></div>
- <div class="box"><h3>Hours</h3><p>Open from 11 AM.<br>Daily combos posted on our Google page.</p></div>
- <div class="box"><h3>Call or order</h3><p>416-696-5565</p><a class="btn d" href="https://www.ubereats.com/en-CA/toronto/food-delivery/shawarma-frenzy/-VCnfKbMTmarU_MbOAg5nw/">Order online</a></div>
+ <div class="box"><h3>Find us</h3><p>1011 Pape Ave, East York, ON M4K 3V8</p><a class="btn f" href="https://www.google.com/maps/search/?api=1&amp;query=Shawarma+Frenzy+1011+Pape+Ave+Toronto">Directions</a></div>
+ <div class="box"><h3>Hours</h3><p>Open from 11 AM.<br>Daily combos are posted on our Google page.</p></div>
+ <div class="box"><h3>Call or order</h3><p><a href="tel:+14166965565">416-696-5565</a></p><a class="btn f" href="https://www.ubereats.com/en-CA/toronto/food-delivery/shawarma-frenzy/-VCnfKbMTmarU_MbOAg5nw/">Order online</a></div>
 </div></section>
+
+<div class="wrap credit">Photos: the restaurant's own photos and storefront photo published on its Google Maps listing, used for this proposal only. Review counts are from Google Maps, December 2026.</div>
 </main>
+
 <footer><div class="wrap"><span>© Shawarma Frenzy, Toronto</span><span>Proposal by Abdulah Sager · abdulahsager2002.github.io</span></div></footer>
+
 <script>
 {
 const menu=[
  ["Platters",[["Shawarma Platter","Marinated chicken, yellow rice, salad and sauces",16.99,"93% liked"],["Falafel Platter","Crispy chickpea falafel, rice, salad and hummus",15.29],["Shawarma Hummus Platter","Hummus topped with chicken shawarma, pickles, turnips and pita",18.85]]],
  ["Salads",[["Shawarma Salad","Marinated chicken on fresh vegetable salad",18.20,"94% liked"],["Falafel Salad","Falafel on salad with hummus and sauces",16.70],["House Salad","",11.15]]],
- ["Mains",[["Shawarma Poutine","Slow-roasted chicken over fries with your choice of sauce",19.55],["Beef Burger","Halal fresh ground beef",13.90],["Chicken BBQ","",13.49]]],
- ["Sides",[["Lentil Soup","Vegetarian",6.95,"96% liked"],["Falafel Side","Five falafel made to order, with hummus",10.15,"96% liked"],["Hummus","Chickpea, tahini, lemon and olive oil, with pita",9.75],["Rice","",7.99],["Fries","",8.39]]]
+ ["Mains",[["Shawarma Poutine","Chicken shawarma over fries with your choice of sauce",19.55],["Beef Burger","Halal fresh ground beef",13.90],["Chicken BBQ","",13.49]]],
+ ["Sides",[["Lentil Soup","Vegetarian",6.95,"96% liked"],["Falafel Side","Five falafel with hummus",10.15,"96% liked"],["Hummus","Chickpea, tahini, lemon and olive oil, with pita",9.75],["Rice","",7.99],["Fries","",8.39]]]
 ];
 document.getElementById("m").innerHTML=menu.map(c=>`<div><h3>${c[0]}</h3>${c[1].map(d=>`<div class="it"><b>${d[0]}${d[3]?`<span class="top">${d[3]}</span>`:""}</b><em>$${d[2].toFixed(2)}</em>${d[1]?`<p>${d[1]}</p>`:""}</div>`).join("")}</div>`).join("");
 }
